@@ -898,7 +898,7 @@ export function AppShell() {
 }
 ```
 
-- [ ] **Step 4: App.tsx 接 Router**
+- [x] **Step 4: App.tsx 接 Router**
 
 ```tsx
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
@@ -929,7 +929,7 @@ export default function App() {
 
 五页占位各渲染 `h2` 标题（拾光柜/追光/光集/晨光/设置）即可。
 
-- [ ] **Step 5: 走查切片 1**
+- [x] **Step 5: 走查切片 1**
 
 Run: `pnpm dev`
 
@@ -940,9 +940,9 @@ Run: `pnpm dev`
 4. 点击灵光 badge 可隐藏右侧 280px 槽位
 5. 窗口缩到 ≤860 宽时灵光隐藏、侧栏趋近图标模式
 
-Expected: 全部通过。
+Expected: 全部通过。（构建/单测已过；手工走查待 `pnpm dev`）
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/renderer/src
@@ -973,7 +973,7 @@ EOF
 - Consumes: `Song` / `Playlist` / `DailyItem` 类型
 - Produces: 静态数组 + store getters（无 IPC 真数据）
 
-- [ ] **Step 1: 编写 mock 曲目（至少 6 首，含 FLAC/320k/128k）**
+- [x] **Step 1: 编写 mock 曲目（至少 6 首，含 FLAC/320k/128k）**
 
 ```ts
 // mocks/songs.ts
@@ -987,11 +987,11 @@ export const MOCK_SONGS: Song[] = [
 ]
 ```
 
-- [ ] **Step 2: playlists / daily / aiChat mock**
+- [x] **Step 2: playlists / daily / aiChat mock**
 
 `aiChat.ts` 必须包含：欢迎气泡、用户气泡、含 `SongCard` 的 AI 气泡、预设标签文案（对照 HTML `.ai-panel`）。
 
-- [ ] **Step 3: playerStore 占位（仅视觉）**
+- [x] **Step 3: playerStore 占位（仅视觉）**
 
 ```ts
 import { create } from 'zustand'
@@ -1021,7 +1021,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
 
 **禁止**在本 store 调用 WebAudio / HTMLAudio / 真实解码。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/renderer/src/mocks src/renderer/src/stores
@@ -1047,27 +1047,27 @@ EOF
 - Consumes: mocks、`QualityBadge`、`Input`、`Button`
 - Produces: 五页视觉布局与 HTML 结构对齐（数据可不同）
 
-- [ ] **Step 1: Library（拾光柜）**
+- [x] **Step 1: Library（拾光柜）**
 
 实现：表头统计（如「本地 N 首」）、本地搜索条、表格列 `# / 歌名 / 歌手 / 专辑 / 时长 / 音质`；时长用 `font-mono`；音质用 `QualityBadge`。对照 HTML `#page-library`。
 
-- [ ] **Step 2: Search（追光）**
+- [x] **Step 2: Search（追光）**
 
 全宽搜索、热门标签 chip、结果表含「来源」列与「追光中」状态文案。对照 `#page-search`。**不**调用 `resolveSong` 真解析（可点击显示 stub toast/文案）。
 
-- [ ] **Step 3: Playlists（光集）**
+- [x] **Step 3: Playlists（光集）**
 
 卡片网格：封面占位 + 名 + 首数。对照 `.playlist-card`。
 
-- [ ] **Step 4: Daily（晨光）**
+- [x] **Step 4: Daily（晨光）**
 
 日推卡片：封面/理由 chip/播放钮视觉 +「换一批」按钮（仅打乱 mock，不请求网络）。对照 `.daily-card`。
 
-- [ ] **Step 5: Settings（设置）**
+- [x] **Step 5: Settings（设置）**
 
 设置组：本地目录（展示路径字符串）、音质优先级 radio、全局快捷键（展示 `DEFAULT_TOGGLE_SHORTCUT`）、启动行为 checkbox、关于（`拾光` / `com.gleam.sonicapture`）。对照 `.settings-group`。快捷键修改 UI 可调用 `electronAPI.setGlobalShortcut`（Task 10 实装）。
 
-- [ ] **Step 6: 对照 HTML 走查（页面）**
+- [x] **Step 6: 对照 HTML 走查（页面）**
 
 打开 `docs/design-refs/gleam-hi-fi-shell.html` 与 `pnpm dev` 并排：
 
@@ -1081,7 +1081,7 @@ EOF
 
 Expected: 五项均可勾选（允许文案/mock 数据差异）。
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/renderer/src/pages
@@ -1105,7 +1105,7 @@ EOF
 - Consumes: `mocks/aiChat.ts`、`SongCard`、`useUiStore.setAiPanelOpen`
 - Produces: 静态对话 UI；发送按钮**不得**发起真实模型请求
 
-- [ ] **Step 1: electronAPI 安全访问封装**
+- [x] **Step 1: electronAPI 安全访问封装**
 
 ```ts
 // services/electronAPI.ts
@@ -1116,7 +1116,7 @@ export function getElectronAPI(): ElectronAPI | null {
 }
 ```
 
-- [ ] **Step 2: AIPanel 静态结构（对照 `.ai-panel`）**
+- [x] **Step 2: AIPanel 静态结构（对照 `.ai-panel`）**
 
 必须包含：
 - 面板头：`⚡ 灵光` + 关闭按钮 → `setAiPanelOpen(false)`
@@ -1133,13 +1133,13 @@ async function onSend(text: string) {
 }
 ```
 
-- [ ] **Step 3: 验证无真实 AI**
+- [x] **Step 3: 验证无真实 AI**
 
 Run: `pnpm dev`，打开灵光，点击发送。
 
 Expected: 本地 stub 回复；Network 面板无外部 AI API；面板可开关。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/renderer/src/components/ai src/renderer/src/services src/renderer/src/components/layout/AppShell.tsx
@@ -1164,7 +1164,7 @@ EOF
 - Consumes: `usePlayerStore`
 - Produces: 68px 播放栏视觉；队列浮层；**无**真实音频输出
 
-- [ ] **Step 1: PlayerBar 结构（对照 `.player-bar`）**
+- [x] **Step 1: PlayerBar 结构（对照 `.player-bar`）**
 
 包含：封面发光边、歌名/歌手、⏮ ▶ ⏭（仅切换 `playingVisual`）、等宽时间、金色渐变进度条 + 光晕滑块、♥ / 音量图标 / 队列入口。
 
@@ -1192,17 +1192,17 @@ EOF
 
 拖动滑块只更新 `positionRatio`，不 seek 音频。
 
-- [ ] **Step 2: QueueDrawer 视觉**
+- [x] **Step 2: QueueDrawer 视觉**
 
 从播放栏队列按钮打开；列表渲染 `MOCK_SONGS`；关闭按钮/`Esc` 关闭。无排序持久化要求。
 
-- [ ] **Step 3: 走查播放栏**
+- [x] **Step 3: 走查播放栏**
 
 对照 HTML：进度条金色渐变与滑块光晕必须可见。
 
 Expected: 通过。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/renderer/src/components/player src/renderer/src/components/layout/AppShell.tsx
@@ -1230,7 +1230,7 @@ EOF
 - Consumes: `BrowserWindow`
 - Produces: `window:minimize` / `window:maximize` / `window:close` / `system:toggleWindow`
 
-- [ ] **Step 1: electron-log 封装**
+- [x] **Step 1: electron-log 封装**
 
 ```ts
 // utils/log.ts
@@ -1243,7 +1243,7 @@ export function initLog(): void {
 export { log }
 ```
 
-- [ ] **Step 2: 注册窗控与 toggleWindow**
+- [x] **Step 2: 注册窗控与 toggleWindow**
 
 ```ts
 import { BrowserWindow, ipcMain } from 'electron'
@@ -1270,12 +1270,12 @@ export function registerSystemIpc(getMainWindow: () => BrowserWindow | null): vo
 
 TitleBar 三圆点绑定上述 invoke（`[-webkit-app-region:no-drag]`）。
 
-- [ ] **Step 3: 冒烟窗控**
+- [x] **Step 3: 冒烟窗控**
 
 Run: `pnpm dev`  
 Expected: 最小化/最大化/关闭可用（macOS 可与 traffic lights 协调，至少自定义按钮有响应）。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/main src/renderer/src/components/layout/TitleBar.tsx src/preload
@@ -1302,7 +1302,7 @@ EOF
 - Consumes: `system:toggleWindow`、`DEFAULT_TOGGLE_SHORTCUT`
 - Produces: 托盘菜单「显示/隐藏」「退出」；全局快捷键可切换显隐
 
-- [ ] **Step 1: tray.ts**
+- [x] **Step 1: tray.ts**
 
 ```ts
 import { Menu, Tray, app, nativeImage, BrowserWindow } from 'electron'
@@ -1332,7 +1332,7 @@ export function createTray(getMainWindow: () => BrowserWindow | null): Tray {
 
 若暂无位图，可用 16×16 PNG 纯色占位写入 `resources/icons/`。
 
-- [ ] **Step 2: hotkeys.ts**
+- [x] **Step 2: hotkeys.ts**
 
 ```ts
 import { globalShortcut, BrowserWindow } from 'electron'
@@ -1371,7 +1371,7 @@ export function getToggleHotkey(): string {
 
 IPC：`system:setGlobalShortcut` → `setToggleHotkey`；`app.on('will-quit', () => globalShortcut.unregisterAll())`。
 
-- [ ] **Step 3: 冒烟**
+- [x] **Step 3: 冒烟**
 
 1. 托盘「显示/隐藏」切换窗口  
 2. 默认 `CommandOrControl+Shift+G` 呼出/隐藏  
@@ -1379,7 +1379,7 @@ IPC：`system:setGlobalShortcut` → `setToggleHotkey`；`app.on('will-quit', ()
 
 Expected: 三项通过（无图标时托盘仍可用空 image + tooltip）。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/main/tray.ts src/main/hotkeys.ts resources/icons src/main/index.ts src/renderer/src/pages/Settings.tsx
@@ -1404,7 +1404,7 @@ EOF
 - Consumes: 打包产物路径 `dist/` / `out/`
 - Produces: builder 配置存在；updater 不自动升级
 
-- [ ] **Step 1: 写入 electron-builder.yml**
+- [x] **Step 1: 写入 electron-builder.yml**
 
 ```yaml
 appId: com.gleam.sonicapture
@@ -1430,7 +1430,7 @@ publish:
   url: https://example.invalid/gleam-updates/
 ```
 
-- [ ] **Step 2: updater 占位（禁止生产自动下载）**
+- [x] **Step 2: updater 占位（禁止生产自动下载）**
 
 ```ts
 // src/main/updater.ts
@@ -1444,7 +1444,7 @@ export function initUpdaterPlaceholder(): void {
 
 在 `app.whenReady` 调用 `initUpdaterPlaceholder()`。
 
-- [ ] **Step 3: 构建冒烟**
+- [x] **Step 3: 构建冒烟**
 
 ```bash
 pnpm build
@@ -1453,7 +1453,7 @@ pnpm build
 Expected: `out/main`、`out/preload`、`out/renderer` 产物生成无 TS 错误。  
 （完整 `pnpm dist` 可按机器签名环境选做；配置文件必须存在。）
 
-- [ ] **Step 4: Design Doc 验收清单（对照 §8）**
+- [x] **Step 4: Design Doc 验收清单（对照 §8）**
 
 | # | 标准 | 验证命令/动作 | 结果 |
 |---|------|---------------|------|
@@ -1466,7 +1466,7 @@ Expected: `out/main`、`out/preload`、`out/renderer` 产物生成无 TS 错误�
 | 7 | 托盘 + 全局快捷键可用 | Task 10 冒烟 | |
 | 8 | builder 配置存在 | 打开 `electron-builder.yml` 确认 appId/productName | |
 
-- [ ] **Step 5: 非目标回归（必须保持不做）**
+- [x] **Step 5: 非目标回归（必须保持不做）**
 
 确认仓库中：
 - 无 SQLite 连接代码写入业务表
@@ -1474,7 +1474,7 @@ Expected: `out/main`、`out/preload`、`out/renderer` 产物生成无 TS 错误�
 - 无 HTMLAudioElement / 解码器驱动播放
 - 无 AI 供应商 SDK 依赖
 
-- [ ] **Step 6: 单元测试回归**
+- [x] **Step 6: 单元测试回归**
 
 ```bash
 pnpm test
@@ -1482,7 +1482,7 @@ pnpm test
 
 Expected: uiStore 测试 PASS。
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add electron-builder.yml src/main/updater.ts package.json

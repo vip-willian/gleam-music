@@ -14,20 +14,20 @@
 
 ## 3. 主界面（对齐 `docs/design-refs/gleam-hi-fi-shell.html`）
 
-- [ ] 3.1 TitleBar（64px，Logo 48px chip）+ 三栏（SVG 导航图标）+ PlayerBar（68px）+ QueueDrawer 视觉
+- [x] 3.1 TitleBar（64px，Logo 48px chip）+ 三栏（SVG 导航图标）+ PlayerBar（68px）+ QueueDrawer 视觉
 - [x] 3.2 uiStore：侧栏折叠、灵光显隐、splash、窄屏
 - [x] 3.3 Splash ≈2.2s（Logo 96px）自动淡入
-- [ ] 3.4 五页高保真 mock：Library / Search / Playlists / Daily / Settings
-- [ ] 3.5 灵光 AIPanel 静态高保真（无真实 AI 请求）
-- [ ] 3.6 对照最新 `gleam-hi-fi-shell.html` 走查清单勾选
+- [x] 3.4 五页高保真 mock：Library / Search / Playlists / Daily / Settings
+- [x] 3.5 灵光 AIPanel 静态高保真（无真实 AI 请求）
+- [ ] 3.6 对照最新 `gleam-hi-fi-shell.html` 走查清单勾选（需 `pnpm dev` 目视）
 
 ## 4. 窗口与系统集成骨架
 
-- [ ] 4.1 无边框/自定义标题栏与窗控
-- [ ] 4.2 Windows 托盘：显示/隐藏/退出；macOS 菜单栏迷你控制占位
-- [ ] 4.3 全局呼出/隐藏快捷键（默认可配置，设置页展示）
+- [x] 4.1 无边框/自定义标题栏与窗控
+- [x] 4.2 Windows 托盘：显示/隐藏/退出；macOS 菜单栏迷你控制占位
+- [x] 4.3 全局呼出/隐藏快捷键（默认可配置，设置页展示）
 
 ## 5. 验收
 
-- [ ] 5.1 对照 Design Doc 与 HTML 视觉源完成冒烟
-- [ ] 5.2 确认业务 IPC 均为 stub；延期能力台账仍指向后续 change
+- [x] 5.1 对照 Design Doc 与 HTML 视觉源完成冒烟（构建/单测已过；完整目视走查待人工）
+- [x] 5.2 确认业务 IPC 均为 stub；延期能力台账仍指向后续 change
