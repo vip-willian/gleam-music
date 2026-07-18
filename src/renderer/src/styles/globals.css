@@ -1,17 +1,40 @@
+@import './tokens.css';
+@import './animations.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-}
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
 
-body {
-  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background-color: #111111;
-  color: #f0ede8;
-  -webkit-font-smoothing: antialiased;
+  body {
+    font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--gleam-bg);
+    color: var(--gleam-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: var(--gleam-radius-sm);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gleam-faint);
+  }
 }

@@ -1,0 +1,23 @@
+:root {
+  --gleam-bg: #111111;
+  --gleam-panel: #1a1a1a;
+  --gleam-elev: #2a2a2a;
+  --gleam-text: #f0ede8;
+  --gleam-muted: #9a948d;
+  --gleam-dim: #7a7570;
+  --gleam-faint: #5a5550;
+  --gleam-gold-soft: #f7c948;
+  --gleam-gold: #f5a623;
+  --gleam-gold-deep: #d48a1a;
+  /* Product coral for AI/fav accent (#FF8A65); win-control red stays separate in TitleBar */
+  --gleam-coral: #ff8a65;
+  --gleam-border: rgba(255, 255, 255, 0.04);
+  --gleam-gradient-gold: linear-gradient(135deg, #f7c948, #f5a623, #d48a1a);
+  --gleam-radius-sm: 8px;
+  --gleam-radius-md: 12px;
+  --gleam-radius-pill: 20px;
+  --title-bar-h: 64px;
+  --sidebar-w: 220px;
+  --ai-panel-w: 280px;
+  --player-bar-h: 68px;
+}

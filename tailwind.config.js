@@ -5,17 +5,18 @@ module.exports = {
     extend: {
       colors: {
         gleam: {
-          bg: '#111111',
-          panel: '#1a1a1a',
-          elev: '#2a2a2a',
-          text: '#f0ede8',
-          muted: '#9a948d',
-          dim: '#7a7570',
-          faint: '#5a5550',
-          gold: '#f5a623',
-          goldSoft: '#F7C948',
-          goldDeep: '#D48A1A',
-          coral: '#e55a4b',
+          bg: 'var(--gleam-bg)',
+          panel: 'var(--gleam-panel)',
+          elev: 'var(--gleam-elev)',
+          text: 'var(--gleam-text)',
+          muted: 'var(--gleam-muted)',
+          dim: 'var(--gleam-dim)',
+          faint: 'var(--gleam-faint)',
+          gold: 'var(--gleam-gold)',
+          goldSoft: 'var(--gleam-gold-soft)',
+          goldDeep: 'var(--gleam-gold-deep)',
+          coral: 'var(--gleam-coral)',
+          border: 'var(--gleam-border)',
         },
       },
       fontFamily: {
@@ -24,10 +25,28 @@ module.exports = {
       },
       borderRadius: {
         window: '20px',
+        'gleam-sm': 'var(--gleam-radius-sm)',
+        'gleam-md': 'var(--gleam-radius-md)',
+        'gleam-pill': 'var(--gleam-radius-pill)',
       },
       boxShadow: {
         window: '0 24px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.04)',
         goldRing: '0 0 0 2px rgba(245,166,35,0.15)',
+      },
+      backgroundImage: {
+        'gleam-gold': 'var(--gleam-gradient-gold)',
+      },
+      height: {
+        'title-bar': 'var(--title-bar-h)',
+        'player-bar': 'var(--player-bar-h)',
+      },
+      width: {
+        sidebar: 'var(--sidebar-w)',
+        'ai-panel': 'var(--ai-panel-w)',
+      },
+      minWidth: {
+        sidebar: 'var(--sidebar-w)',
+        'ai-panel': 'var(--ai-panel-w)',
       },
     },
   },
