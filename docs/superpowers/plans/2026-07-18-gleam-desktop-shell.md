@@ -1,7 +1,7 @@
 ---
 change: gleam-desktop-shell
 design-doc: docs/superpowers/specs/2026-07-18-gleam-desktop-shell-design.md
-base-ref: GIT_NOT_INITIALIZED
+base-ref: 13f74d28d900749ebfda5184408e2a1db2660c62
 ---
 
 # 拾光 · Gleam Desktop Shell Implementation Plan
