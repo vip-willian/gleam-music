@@ -1,9 +1,12 @@
 import { ipcMain } from 'electron'
+import type { BrowserWindow } from 'electron'
 import type { Song } from '../../shared/types'
+import { registerSystemIpc } from './system'
+import { setToggleHotkey } from '../hotkeys'
 
 const EMPTY_LIBRARY: Song[] = []
 
-export function registerIpcHandlers(): void {
+export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): void {
   ipcMain.handle('library:scan', async () => ({ ok: true as const, scanned: 0 }))
   ipcMain.handle('library:get', async () => EMPTY_LIBRARY)
   ipcMain.handle('resolver:resolve', async () => ({ ok: false as const, reason: 'stub' as const }))
@@ -14,5 +17,11 @@ export function registerIpcHandlers(): void {
     reason: 'stub' as const,
     reply: `【stub】灵光尚未接入真实模型。收到：${String(prompt).slice(0, 80)}`,
   }))
-  // system handlers 在 Task 9/10 补全
+
+  registerSystemIpc(getMainWindow)
+
+  ipcMain.handle('system:setGlobalShortcut', async (_e, accelerator: string) => {
+    const ok = setToggleHotkey(String(accelerator), getMainWindow)
+    return { ok }
+  })
 }

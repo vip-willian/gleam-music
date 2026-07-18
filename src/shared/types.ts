@@ -34,6 +34,9 @@ export interface ElectronAPI {
   resolveSong: (songId: string) => Promise<{ ok: false; reason: 'stub' }>
   play: (songId: string) => Promise<{ ok: false; reason: 'stub' }>
   pause: () => Promise<{ ok: false; reason: 'stub' }>
+  minimizeWindow: () => Promise<void>
+  maximizeWindow: () => Promise<void>
+  closeWindow: () => Promise<void>
   toggleWindow: () => Promise<void>
   setGlobalShortcut: (accelerator: string) => Promise<{ ok: boolean }>
   aiChat: (prompt: string) => Promise<{ ok: false; reason: 'stub'; reply: string }>
