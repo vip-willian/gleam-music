@@ -1,0 +1,16 @@
+{
+  "change": "gleam-desktop-shell",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "d883c09b3e895901a1def585eafae622436729d2eda6af498d693aee88e72c6d",
+  "files": [
+    { "path": "openspec/changes/gleam-desktop-shell/proposal.md", "sha256": "daaeef5f0f32f11d1522bce22671517a56d3ca22a9299494be88f6d72410e5b2" },
+    { "path": "openspec/changes/gleam-desktop-shell/design.md", "sha256": "7aebb16e7ae87135299d73b800fb3d40d1cfbafda9818d210a490ffbff2fb32a" },
+    { "path": "openspec/changes/gleam-desktop-shell/tasks.md", "sha256": "5560cbbc48ce8acd30022241ffcb5d096439b6359afcaff777596b41b759d53a" },
+    { "path": "openspec/changes/gleam-desktop-shell/specs/app-chrome-tray/spec.md", "sha256": "ba2006d05626f9d2998582b9e6662315dd01526839dc907b99a4656b9a8a218a" },
+    { "path": "openspec/changes/gleam-desktop-shell/specs/desktop-shell-layout/spec.md", "sha256": "b4930c4bb7a7625caaddb3073d9ceac76af2b7ffa5d0fafa45675950827cd6fb" },
+    { "path": "openspec/changes/gleam-desktop-shell/specs/microlight-design-system/spec.md", "sha256": "d6b9d03a0ef7b3d8896c07f8e70c498052b6c281ea6fc84b64b3fda1b6682d8b" }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "openspec_proposal": "openspec/changes/gleam-library-and-search/proposal.md",
+  "openspec_design": "openspec/changes/gleam-library-and-search/design.md",
+  "openspec_tasks": "openspec/changes/gleam-library-and-search/tasks.md",
+  "openspec_delta_spec": "openspec/changes/gleam-library-and-search/specs/collection-recommend/spec.md"
+}

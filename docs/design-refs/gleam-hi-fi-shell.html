@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾光 · Gleam — 桌面客户端</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #0b0b0b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-window {
+            width: 1300px;
+            max-width: 100vw;
+            height: 820px;
+            max-height: 98vh;
+            background: #111111;
+            border-radius: 20px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.04);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== 标题栏 ===== */
+        .title-bar {
+            height: 64px;
+            min-height: 64px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            padding: 0 24px 0 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            user-select: none;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+        .win-controls { display:flex; gap:8px; margin-right:4px; }
+        .win-controls span {
+            display:inline-block; width:12px; height:12px; border-radius:50%;
+            background:#3a3a3a;
+        }
+        .win-controls span:nth-child(1){ background:#e55a4b; }
+        .win-controls span:nth-child(2){ background:#e5c04b; }
+        .win-controls span:nth-child(3){ background:#50c04b; }
+
+        .title-logo {
+            display:flex; align-items:center; gap:14px;
+            padding: 6px 16px 6px 10px;
+            border-radius: 12px;
+            transition: background 0.2s;
+            cursor: default;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .title-logo:hover { background: rgba(255,255,255,0.04); }
+        .title-logo svg { width: 48px; height: 48px; display: block; flex-shrink: 0; }
+        .title-logo .brand-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f0ede8;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+        .title-logo .brand-text em { font-style: normal; color: #f5a623; }
+        .title-logo .brand-text small {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            color: #7a7570;
+            letter-spacing: 1.2px;
+        }
+        .title-bar .spacer { flex:1; }
+        .title-bar .ai-badge {
+            color:#5a5550; font-size:13px; display:flex; align-items:center; gap:4px;
+            background: rgba(255,255,255,0.03);
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .title-bar .ai-badge span { color:#f5a623; }
+
+        /* ===== 主体 ===== */
+        .main-body { flex:1; display:flex; overflow:hidden; }
+
+        /* ===== 侧边栏 ===== */
+        .sidebar {
+            width:220px; min-width:220px;
+            background:rgba(26,26,26,0.85);
+            backdrop-filter:blur(16px);
+            -webkit-backdrop-filter:blur(16px);
+            border-right:1px solid rgba(255,255,255,0.04);
+            padding:14px 0 12px 0;
+            display:flex; flex-direction:column;
+            flex-shrink:0;
+        }
+        .sidebar .logo-area {
+            display:flex; align-items:center; gap:12px;
+            padding:0 18px 16px 18px;
+            border-bottom:1px solid rgba(255,255,255,0.04);
+            margin-bottom:12px;
+        }
+        .sidebar .logo-area svg { width:38px; height:38px; flex-shrink:0; }
+        .sidebar .logo-area .logo-text {
+            font-size:17px; font-weight:700; color:#f0ede8; line-height:1.2;
+        }
+        .sidebar .logo-area .logo-text span { color:#f5a623; }
+        .sidebar .logo-area .logo-text small {
+            display:block; font-size:10px; font-weight:400; color:#7a7570;
+            letter-spacing:0.6px; margin-top:1px;
+        }
+
+        /* 菜单图标 - SVG 内联 */
+        .nav-item {
+            display:flex; align-items:center; gap:12px;
+            padding:9px 18px; margin:1px 8px;
+            border-radius:8px;
+            color:#9a948d; font-size:14px; font-weight:500;
+            transition:all 0.15s; cursor:pointer;
+        }
+        .nav-item:hover { background:rgba(255,255,255,0.04); color:#f0ede8; }
+        .nav-item.active { background:rgba(245,166,35,0.12); color:#f5a623; }
+        .nav-item .nav-icon {
+            width:20px; height:20px;
+            display:flex; align-items:center; justify-content:center;
+            flex-shrink:0;
+        }
+        .nav-item .nav-icon svg {
+            width:18px; height:18px;
+            fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+        }
+        .nav-item.active .nav-icon { color:#f5a623; }
+        .nav-divider { height:1px; background:rgba(255,255,255,0.04); margin:6px 18px; }
+        .sidebar .bottom { margin-top:auto; padding-top:8px; border-top:1px solid rgba(255,255,255,0.04); }
+        .sidebar .collapse-hint { padding:6px 18px; font-size:12px; color:#5a5550; cursor:default; }
+
+        /* ===== 内容区 ===== */
+        .content {
+            flex:1; background:#111111; padding:22px 28px 16px 28px;
+            display:flex; flex-direction:column; overflow-y:auto; min-width:0;
+        }
+        .content-header {
+            display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:18px; flex-wrap:wrap;
+        }
+        .content-header h2 {
+            font-size:20px; font-weight:600; color:#f0ede8; letter-spacing:-0.2px;
+        }
+        .content-header .sub { color:#9a948d; font-size:13px; font-weight:400; }
+
+        .search-bar-wrap {
+            width:100%; max-width:420px; margin-bottom:16px; position:relative;
+        }
+        .search-bar-wrap input {
+            width:100%; padding:10px 16px 10px 40px; border-radius:12px;
+            border:1px solid rgba(255,255,255,0.06); background:#1a1a1a;
+            color:#f0ede8; font-size:14px; font-family:inherit;
+            transition:border 0.2s, box-shadow 0.2s; outline:none;
+        }
+        .search-bar-wrap input:focus {
+            border-color:#f5a623; box-shadow:0 0 0 2px rgba(245,166,35,0.15);
+        }
+        .search-bar-wrap .icon {
+            position:absolute; left:14px; top:50%; transform:translateY(-50%);
+            color:#5a5550; font-size:16px;
+        }
+
+        .table-wrap { flex:1; overflow-y:auto; margin-top:4px; }
+        .table-wrap table { width:100%; border-collapse:collapse; font-size:14px; }
+        .table-wrap th {
+            text-align:left; padding:6px 6px 10px 6px;
+            color:#7a7570; font-weight:500; font-size:12px;
+            letter-spacing:0.4px; border-bottom:1px solid rgba(255,255,255,0.04);
+        }
+        .table-wrap td {
+            padding:7px 6px; color:#f0ede8;
+            border-bottom:1px solid rgba(255,255,255,0.02);
+            transition:background 0.1s;
+        }
+        .table-wrap tr:hover td { background:rgba(255,255,255,0.02); }
+        .table-wrap .col-index {
+            width:32px; color:#5a5550; text-align:center;
+            font-feature-settings:"tnum";
+        }
+        .table-wrap .col-title { font-weight:500; }
+        .table-wrap .col-artist, .table-wrap .col-album { color:#9a948d; }
+        .table-wrap .col-dur {
+            color:#7a7570; font-family:'JetBrains Mono',monospace; font-size:13px;
+        }
+        .col-quality {
+            font-size:11px; font-weight:600; padding:2px 8px; border-radius:12px;
+            background:rgba(76,175,80,0.12); color:#66bb6a; display:inline-block;
+        }
+        .col-quality.q320 { background:rgba(255,193,7,0.12); color:#ffca28; }
+
+        .playlist-grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+            gap:16px; margin-top:6px;
+        }
+        .playlist-card {
+            background:#1a1a1a; border-radius:12px; padding:14px 12px 12px;
+            border:1px solid rgba(255,255,255,0.04);
+            transition:border 0.15s; cursor:default;
+        }
+        .playlist-card:hover { border-color:rgba(245,166,35,0.2); }
+        .playlist-card .cover {
+            width:100%; aspect-ratio:1/1; background:#2a2a2a; border-radius:8px;
+            margin-bottom:10px; display:flex; align-items:center; justify-content:center;
+            font-size:28px; color:#5a5550;
+        }
+        .playlist-card .pname { color:#f0ede8; font-weight:500; font-size:14px; }
+        .playlist-card .pcount { color:#7a7570; font-size:12px; margin-top:2px; }
+
+        .daily-grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+            gap:12px; margin-top:6px;
+        }
+        .daily-card {
+            display:flex; align-items:center; gap:12px;
+            background:#1a1a1a; padding:10px 14px 10px 10px; border-radius:10px;
+            border:1px solid rgba(255,255,255,0.04);
+            transition:border 0.15s; cursor:default;
+        }
+        .daily-card:hover { border-color:rgba(245,166,35,0.15); }
+        .daily-card .cover {
+            width:44px; height:44px; border-radius:6px; background:#2a2a2a; flex-shrink:0;
+        }
+        .daily-card .info { flex:1; min-width:0; }
+        .daily-card .info .name { color:#f0ede8; font-weight:500; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .daily-card .info .artist { color:#9a948d; font-size:12px; }
+        .daily-card .info .reason {
+            font-size:11px; color:#f5a623; border:1px solid rgba(245,166,35,0.15);
+            padding:1px 10px; border-radius:12px; display:inline-block; margin-top:3px;
+        }
+        .daily-card .play-btn {
+            width:28px; height:28px; border-radius:50%;
+            background:rgba(245,166,35,0.12); color:#f5a623;
+            display:flex; align-items:center; justify-content:center; font-size:13px;
+            flex-shrink:0;
+        }
+
+        .settings-group {
+            background:#1a1a1a; border-radius:12px; padding:18px 20px;
+            margin-bottom:14px; border:1px solid rgba(255,255,255,0.04);
+        }
+        .settings-group .label {
+            color:#9a948d; font-size:13px; font-weight:500; margin-bottom:10px;
+        }
+        .settings-group .row {
+            display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+            color:#f0ede8; font-size:14px;
+        }
+        .settings-group .row .path {
+            background:#111; padding:6px 14px; border-radius:8px; color:#9a948d;
+            font-size:13px; flex:1; min-width:120px;
+        }
+        .settings-group .row .btn {
+            padding:5px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+            background:transparent; color:#9a948d; font-size:13px; cursor:default;
+        }
+        .settings-group .row .btn-primary {
+            background:#f5a623; color:#111; border:none; font-weight:600;
+        }
+        .radio-group { display:flex; gap:18px; flex-wrap:wrap; }
+        .radio-group label { color:#9a948d; font-size:14px; display:flex; align-items:center; gap:6px; cursor:default; }
+        .radio-group label.active { color:#f0ede8; }
+        .radio-group label .dot {
+            display:inline-block; width:14px; height:14px; border-radius:50%;
+            border:2px solid #3a3a3a; position:relative;
+        }
+        .radio-group label.active .dot { border-color:#f5a623; }
+        .radio-group label.active .dot::after {
+            content:''; position:absolute; inset:3px; border-radius:50%;
+            background:#f5a623;
+        }
+        .checkbox-row { display:flex; gap:18px; flex-wrap:wrap; color:#9a948d; font-size:14px; }
+        .checkbox-row label { display:flex; align-items:center; gap:6px; cursor:default; }
+
+        /* ===== AI侧栏 ===== */
+        .ai-panel {
+            width:280px; min-width:280px;
+            background:rgba(20,20,20,0.85);
+            backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+            border-left:1px solid rgba(255,255,255,0.04);
+            display:flex; flex-direction:column;
+            padding:16px 16px 12px 16px; flex-shrink:0;
+        }
+        .ai-panel .panel-header {
+            display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;
+        }
+        .ai-panel .panel-header h3 { font-size:16px; font-weight:600; color:#f0ede8; }
+        .ai-panel .panel-header h3 span { color:#f5a623; margin-right:6px; }
+        .ai-panel .panel-header .close-btn { color:#5a5550; font-size:18px; cursor:default; }
+        .ai-chat { flex:1; display:flex; flex-direction:column; gap:12px; overflow-y:auto; padding-right:4px; }
+        .ai-bubble, .user-bubble {
+            max-width:92%; padding:10px 14px; border-radius:16px;
+            font-size:14px; line-height:1.5; color:#f0ede8;
+        }
+        .ai-bubble {
+            background:#1a1a1a; border:1px solid rgba(245,166,35,0.12);
+            align-self:flex-start; border-bottom-left-radius:4px;
+        }
+        .user-bubble {
+            background:#2a2a2a; align-self:flex-end; border-bottom-right-radius:4px;
+        }
+        .ai-bubble .song-card {
+            display:flex; align-items:center; gap:10px;
+            background:#242424; padding:6px 10px 6px 8px; border-radius:8px;
+            margin-top:8px; border:1px solid transparent; transition:border 0.15s; cursor:default;
+        }
+        .ai-bubble .song-card:hover { border-color:rgba(245,166,35,0.25); }
+        .song-card .cover { width:32px; height:32px; border-radius:4px; background:#333; flex-shrink:0; }
+        .song-card .info { flex:1; }
+        .song-card .info .name { font-weight:500; font-size:13px; color:#f0ede8; }
+        .song-card .info .artist { font-size:12px; color:#9a948d; }
+        .song-card .play-btn {
+            width:26px; height:26px; border-radius:50%;
+            background:rgba(245,166,35,0.12); color:#f5a623;
+            display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0;
+        }
+        .preset-tags { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 10px 0; }
+        .preset-tags span {
+            padding:4px 14px; border-radius:20px;
+            background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.12);
+            color:#f5a623; font-size:12px; cursor:default;
+            transition:background 0.15s;
+        }
+        .preset-tags span:hover { background:rgba(245,166,35,0.18); }
+        .ai-input-wrap {
+            display:flex; gap:8px; background:#1a1a1a; border-radius:12px;
+            padding:4px 4px 4px 14px; border:1px solid rgba(255,255,255,0.04);
+            margin-top:auto;
+        }
+        .ai-input-wrap input {
+            flex:1; background:transparent; border:none; color:#f0ede8;
+            font-size:14px; font-family:inherit; outline:none; padding:8px 0;
+        }
+        .ai-input-wrap input::placeholder { color:#5a5550; }
+        .ai-input-wrap .send {
+            padding:6px 14px; background:#f5a623; border:none; border-radius:8px;
+            color:#111; font-weight:600; font-size:14px; cursor:default;
+        }
+
+        /* ===== 播放栏 ===== */
+        .player-bar {
+            height:68px; min-height:68px; background:#1a1a1a;
+            border-top:1px solid rgba(255,255,255,0.04);
+            display:flex; align-items:center; padding:0 14px 0 10px; gap:12px;
+            flex-shrink:0;
+        }
+        .player-bar .cover-art {
+            width:44px; height:44px; background:#2a2a2a; border-radius:4px;
+            flex-shrink:0; position:relative;
+            box-shadow:0 0 12px rgba(245,166,35,0.06);
+        }
+        .player-bar .cover-art::after {
+            content:''; position:absolute; inset:-2px; border-radius:6px;
+            border:1px solid rgba(245,166,35,0.12); pointer-events:none;
+        }
+        .player-bar .song-meta { min-width:110px; flex-shrink:0; }
+        .player-bar .song-meta .title { font-weight:600; font-size:14px; color:#f0ede8; }
+        .player-bar .song-meta .artist { font-size:12px; color:#9a948d; }
+        .player-bar .controls { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+        .controls .ctrl-btn { color:#9a948d; font-size:18px; cursor:default; transition:color 0.15s; }
+        .controls .ctrl-btn:hover { color:#f0ede8; }
+        .controls .ctrl-btn.play { color:#f5a623; font-size:26px; }
+        .progress-area { flex:1; display:flex; align-items:center; gap:10px; min-width:120px; }
+        .progress-area .time {
+            font-family:'JetBrains Mono',monospace; font-size:12px; color:#7a7570; flex-shrink:0;
+        }
+        .progress-track {
+            flex:1; height:4px; background:#2e2e2e; border-radius:4px; position:relative; cursor:default;
+        }
+        .progress-track .fill {
+            width:34%; height:100%; background:linear-gradient(90deg,#f5a623,#f7c948);
+            border-radius:4px; position:relative;
+        }
+        .progress-track .fill::after {
+            content:''; position:absolute; right:-6px; top:-4px;
+            width:12px; height:12px; background:#f5a623; border-radius:50%;
+            box-shadow:0 0 14px rgba(245,166,35,0.35);
+        }
+        .player-bar .right-actions {
+            display:flex; align-items:center; gap:10px; flex-shrink:0;
+            color:#7a7570;
+        }
+        .right-actions .fav { font-size:18px; cursor:default; }
+        .right-actions .fav.active { color:#f5a623; }
+        .right-actions .vol { font-size:18px; cursor:default; }
+
+        /* ===== 启动页 (splash) ===== */
+        .splash-overlay {
+            position:absolute; inset:0; background:#111111; z-index:100;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            pointer-events:none; opacity:0; transition:opacity 0.8s ease;
+        }
+        .splash-overlay.show { opacity:1; pointer-events:auto; }
+        .splash-overlay .logo-big svg { width:96px; height:96px; }
+        .splash-overlay .title {
+            font-size:36px; font-weight:700; color:#f0ede8; margin-top:20px;
+            letter-spacing:1px;
+        }
+        .splash-overlay .title span { color:#f5a623; }
+        .splash-overlay .sub {
+            font-size:15px; color:#7a7570; margin-top:8px; letter-spacing:2px;
+        }
+        .splash-overlay .pulse {
+            margin-top:28px; width:48px; height:48px; border-radius:50%;
+            border:2px solid rgba(245,166,35,0.2); display:flex; align-items:center; justify-content:center;
+            animation: pulseRing 2.4s ease-in-out infinite;
+        }
+        .splash-overlay .pulse .inner {
+            width:12px; height:12px; border-radius:50%; background:#f5a623;
+            animation: pulseDot 2.4s ease-in-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform:scale(0.8); opacity:0.3; }
+            50% { transform:scale(1.2); opacity:1; }
+            100% { transform:scale(0.8); opacity:0.3; }
+        }
+        @keyframes pulseDot {
+            0% { transform:scale(0.6); opacity:0.4; }
+            50% { transform:scale(1); opacity:1; }
+            100% { transform:scale(0.6); opacity:0.4; }
+        }
+
+        ::-webkit-scrollbar { width:4px; height:4px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:#3a3a3a; border-radius:8px; }
+        ::-webkit-scrollbar-thumb:hover { background:#5a5550; }
+
+        .page { display:none; flex-direction:column; flex:1; overflow-y:auto; }
+        .page.active { display:flex; }
+
+        @media (max-width: 1100px) {
+            .ai-panel { width:220px; min-width:220px; }
+            .sidebar { width:180px; min-width:180px; }
+        }
+        @media (max-width: 860px) {
+            .ai-panel { display:none; }
+            .sidebar { width:60px; min-width:60px; }
+            .sidebar .logo-area .logo-text small { display:none; }
+            .sidebar .logo-area .logo-text { font-size:0; }
+            .sidebar .logo-area { padding:0 10px 12px 10px; }
+            .nav-item span:not(.nav-icon) { display:none; }
+            .nav-item { padding:10px 12px; justify-content:center; }
+            .title-logo .brand-text small { display: none; }
+            .title-logo .brand-text { font-size: 16px; }
+            .title-logo { padding: 4px 10px; }
+            .title-logo svg { width: 36px; height: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-window" id="app">
+
+    <!-- ===== 启动页 (Splash) ===== -->
+    <div class="splash-overlay show" id="splash">
+        <div class="logo-big">
+            <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="256" cy="256" r="200" fill="rgba(245,166,35,0.04)"/>
+                <circle cx="256" cy="256" r="118" fill="none" stroke="url(#sGrad)" stroke-width="5" opacity="0.25"/>
+                <circle cx="256" cy="256" r="106" fill="none" stroke="url(#sGrad)" stroke-width="2" opacity="0.1"/>
+                <g transform="translate(256, 256)">
+                    <path d="M -76 0 C -76 -54, -54 -94, 0 -94 C 54 -94, 76 -54, 76 0 C 76 54, 54 94, 0 94" fill="none" stroke="url(#sGrad)" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M 76 0 L 44 0" stroke="url(#sGrad)" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+                    <circle cx="76" cy="0" r="10" fill="url(#sGrad)" opacity="0.5">
+                        <animate attributeName="r" values="10;16;10" dur="2.6s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.6s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+                <g transform="translate(256, 252)">
+                    <ellipse cx="-18" cy="-12" rx="16" ry="22" transform="rotate(-22,-18,-12)" fill="url(#sGrad)" opacity="0.95"/>
+                    <rect x="4" y="-40" width="5" height="54" rx="2.5" fill="url(#sGrad)" opacity="0.95"/>
+                    <path d="M 9 -40 C 32 -36, 42 -20, 38 2 C 36 8, 30 12, 26 9 C 32 -4, 22 -20, 9 -24 Z" fill="url(#sGrad)" opacity="0.85"/>
+                    <circle cx="40" cy="10" r="5.5" fill="url(#sGrad)" opacity="0.7">
+                        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.6s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="50" cy="20" r="3.5" fill="url(#sGrad)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="42" cy="-28" r="3" fill="url(#sGrad)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+                <defs>
+                    <linearGradient id="sGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7C948"/>
+                        <stop offset="45%" stop-color="#F5A623"/>
+                        <stop offset="100%" stop-color="#D48A1A"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="title">拾光 · <span>Gleam</span></div>
+        <div class="sub">拾起每一刻发光的旋律</div>
+        <div class="pulse"><div class="inner"></div></div>
+    </div>
+
+    <!-- ===== 标题栏 ===== -->
+    <div class="title-bar">
+        <div class="win-controls"><span></span><span></span><span></span></div>
+        <div class="title-logo">
+            <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="256" cy="256" r="190" fill="rgba(245,166,35,0.02)"/>
+                <circle cx="256" cy="256" r="110" fill="none" stroke="url(#tlGradBig)" stroke-width="4.5" opacity="0.2"/>
+                <circle cx="256" cy="256" r="98" fill="none" stroke="url(#tlGradBig)" stroke-width="1.8" opacity="0.08"/>
+                <g transform="translate(256, 256)">
+                    <path d="M -72 0 C -72 -50, -50 -88, 0 -88 C 50 -88, 72 -50, 72 0 C 72 50, 50 88, 0 88" fill="none" stroke="url(#tlGradBig)" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M 72 0 L 42 0" stroke="url(#tlGradBig)" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+                    <circle cx="72" cy="0" r="8" fill="url(#tlGradBig)" opacity="0.5">
+                        <animate attributeName="r" values="8;13;8" dur="2.8s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0.15;0.5" dur="2.8s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+                <g transform="translate(256, 250)">
+                    <ellipse cx="-17" cy="-11" rx="15" ry="20" transform="rotate(-22,-17,-11)" fill="url(#tlGradBig)" opacity="0.95"/>
+                    <rect x="4" y="-38" width="4.8" height="50" rx="2.4" fill="url(#tlGradBig)" opacity="0.95"/>
+                    <path d="M 8.8 -38 C 30 -34, 40 -18, 36 2 C 34 7, 28 11, 24 8 C 30 -4, 20 -18, 8.8 -22 Z" fill="url(#tlGradBig)" opacity="0.85"/>
+                    <circle cx="38" cy="10" r="5" fill="url(#tlGradBig)" opacity="0.7">
+                        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.8s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="47" cy="19" r="3" fill="url(#tlGradBig)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="40" cy="-26" r="2.8" fill="url(#tlGradBig)" opacity="0.5">
+                        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+                <defs>
+                    <linearGradient id="tlGradBig" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7C948"/>
+                        <stop offset="45%" stop-color="#F5A623"/>
+                        <stop offset="100%" stop-color="#D48A1A"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="brand-text">
+                <strong>拾光</strong> · <em>Gleam</em>
+                <small>拾起每一刻发光的旋律</small>
+            </span>
+        </div>
+        <div class="spacer"></div>
+        <div class="ai-badge"><span>⚡</span> 灵光</div>
+    </div>
+
+    <!-- ===== 主体 ===== -->
+    <div class="main-body">
+
+        <!-- 侧边栏 -->
+        <nav class="sidebar">
+            <div class="logo-area">
+                <svg viewBox="0 0 512 512" fill="none">
+                    <circle cx="256" cy="256" r="180" fill="rgba(245,166,35,0.03)"/>
+                    <circle cx="256" cy="256" r="104" fill="none" stroke="url(#sideGrad)" stroke-width="4" opacity="0.3"/>
+                    <circle cx="256" cy="256" r="94" fill="none" stroke="url(#sideGrad)" stroke-width="1.5" opacity="0.12"/>
+                    <g transform="translate(256, 256)">
+                        <path d="M -68 0 C -68 -48, -48 -84, 0 -84 C 48 -84, 68 -48, 68 0 C 68 48, 48 84, 0 84" fill="none" stroke="url(#sideGrad)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M 68 0 L 40 0" stroke="url(#sideGrad)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+                        <circle cx="68" cy="0" r="7" fill="url(#sideGrad)" opacity="0.5">
+                            <animate attributeName="r" values="7;12;7" dur="2.8s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.5;0.15;0.5" dur="2.8s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    <g transform="translate(256, 252)">
+                        <ellipse cx="-16" cy="-10" rx="14" ry="19" transform="rotate(-22,-16,-10)" fill="url(#sideGrad)" opacity="0.95"/>
+                        <rect x="4" y="-34" width="4.5" height="46" rx="2.2" fill="url(#sideGrad)" opacity="0.95"/>
+                        <path d="M 8.5 -34 C 28 -30, 36 -18, 32 0 C 30 5, 26 8, 23 6 C 28 -5, 20 -18, 8.5 -22 Z" fill="url(#sideGrad)" opacity="0.85"/>
+                        <circle cx="34" cy="8" r="4.5" fill="url(#sideGrad)" opacity="0.7">
+                            <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.8s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="42" cy="16" r="2.8" fill="url(#sideGrad)" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    <defs><linearGradient id="sideGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7C948"/><stop offset="45%" stop-color="#F5A623"/><stop offset="100%" stop-color="#D48A1A"/></linearGradient></defs>
+                </svg>
+                <div class="logo-text">
+                    拾光 · <span>Gleam</span>
+                    <small>拾起每一刻发光的旋律</small>
+                </div>
+            </div>
+
+            <!-- 菜单项 - 使用 SVG 图标 -->
+            <div class="nav-item active" data-page="library">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                </span>
+                拾光柜
+            </div>
+            <div class="nav-item" data-page="search">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                追光
+            </div>
+            <div class="nav-item" data-page="playlists">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                光集
+            </div>
+            <div class="nav-item" data-page="daily">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                晨光
+            </div>
+            <div class="nav-divider"></div>
+            <div class="nav-item" data-page="settings">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg>
+                </span>
+                设置
+            </div>
+            <div class="bottom"><div class="collapse-hint">◀ 收起</div></div>
+        </nav>
+
+        <!-- ===== 内容区 ===== -->
+        <div class="content">
+
+            <!-- ====== 拾光柜 ====== -->
+            <div class="page active" id="page-library">
+                <div class="content-header">
+                    <h2>📂 拾光柜 <span class="sub">共 1,284 首 · 32.5 GB</span></h2>
+                    <div style="display:flex; gap:12px; color:#9a948d; font-size:13px;">
+                        <span style="cursor:default;">＋添加目录</span>
+                        <span style="cursor:default;">↻刷新</span>
+                    </div>
+                </div>
+                <div class="search-bar-wrap">
+                    <span class="icon">🔍</span>
+                    <input type="text" placeholder="搜索本地歌曲、歌手、专辑..." value="周杰伦">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th class="col-index">#</th><th>歌名</th><th>歌手</th><th>专辑</th><th style="text-align:right;">⏱</th><th style="text-align:center;">📊</th></tr></thead>
+                        <tbody>
+                            <tr><td class="col-index">1</td><td class="col-title">晴天</td><td class="col-artist">周杰伦</td><td class="col-album">叶惠美</td><td class="col-dur" style="text-align:right;">4:32</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td></tr>
+                            <tr><td class="col-index">2</td><td class="col-title">七里香</td><td class="col-artist">周杰伦</td><td class="col-album">七里香</td><td class="col-dur" style="text-align:right;">4:58</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td></tr>
+                            <tr><td class="col-index">3</td><td class="col-title">枫</td><td class="col-artist">周杰伦</td><td class="col-album">十一月的萧邦</td><td class="col-dur" style="text-align:right;">4:38</td><td style="text-align:center;"><span class="col-quality q320">320k</span></td></tr>
+                            <tr><td class="col-index">4</td><td class="col-title">夜曲</td><td class="col-artist">周杰伦</td><td class="col-album">十一月的萧邦</td><td class="col-dur" style="text-align:right;">3:48</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td></tr>
+                            <tr><td class="col-index">5</td><td class="col-title">告白气球</td><td class="col-artist">周杰伦</td><td class="col-album">周杰伦的床边故事</td><td class="col-dur" style="text-align:right;">3:35</td><td style="text-align:center;"><span class="col-quality q320">320k</span></td></tr>
+                            <tr><td class="col-index">6</td><td class="col-title">以父之名</td><td class="col-artist">周杰伦</td><td class="col-album">叶惠美</td><td class="col-dur" style="text-align:right;">5:42</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td></tr>
+                            <tr><td class="col-index">7</td><td class="col-title">Mojito</td><td class="col-artist">周杰伦</td><td class="col-album">Mojito</td><td class="col-dur" style="text-align:right;">3:18</td><td style="text-align:center;"><span class="col-quality q320">320k</span></td></tr>
+                        </tbody>
+                    </table>
+                    <div style="padding:16px 6px 4px; color:#5a5550; font-size:13px; text-align:center; border-top:1px solid rgba(255,255,255,0.02);">共 1,284 首 · 滚动查看更多</div>
+                </div>
+            </div>
+
+            <!-- ====== 追光 ====== -->
+            <div class="page" id="page-search">
+                <div class="content-header"><h2>🔍 追光 <span class="sub">全网搜索 · 音源解析</span></h2></div>
+                <div class="search-bar-wrap" style="max-width:100%;">
+                    <span class="icon">🔍</span>
+                    <input type="text" placeholder="搜索歌曲、歌手、专辑、歌词片段..." value="晴天">
+                </div>
+                <div class="hot-tags" style="display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:16px;color:#7a7570;font-size:13px;">
+                    <span style="cursor:default;">🔥 周杰伦</span>
+                    <span style="cursor:default;">🔥 晴天</span>
+                    <span style="cursor:default;">🔥 爵士</span>
+                    <span style="cursor:default;">🔥 林俊杰</span>
+                    <span style="cursor:default;">🔥 稻香</span>
+                </div>
+                <div class="table-wrap">
+                    <div style="color:#7a7570; font-size:13px; margin-bottom:10px;">找到 42 个结果 · 🔍 追光中...</div>
+                    <table>
+                        <thead><tr><th style="width:36px;"></th><th>歌名</th><th>歌手</th><th>来源</th><th style="text-align:center;">音质</th><th style="text-align:right;"></th></tr></thead>
+                        <tbody>
+                            <tr><td style="width:36px;">🎵</td><td class="col-title">晴天</td><td class="col-artist">周杰伦</td><td style="color:#7a7570;font-size:13px;">🌐 QQ音乐</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td><td style="text-align:right;color:#f5a623;">▶</td></tr>
+                            <tr><td>🎵</td><td class="col-title">晴天</td><td class="col-artist">周杰伦</td><td style="color:#7a7570;font-size:13px;">🌐 网易云</td><td style="text-align:center;"><span class="col-quality q320">320k</span></td><td style="text-align:right;color:#f5a623;">▶</td></tr>
+                            <tr><td>🎵</td><td class="col-title">七里香</td><td class="col-artist">周杰伦</td><td style="color:#7a7570;font-size:13px;">🌐 QQ音乐</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td><td style="text-align:right;color:#f5a623;">▶</td></tr>
+                            <tr><td>🎵</td><td class="col-title">七里香</td><td class="col-artist">周杰伦</td><td style="color:#7a7570;font-size:13px;">🌐 酷狗</td><td style="text-align:center;"><span class="col-quality q320">320k</span></td><td style="text-align:right;color:#f5a623;">▶</td></tr>
+                            <tr><td>🎵</td><td class="col-title">枫</td><td class="col-artist">周杰伦</td><td style="color:#7a7570;font-size:13px;">🌐 QQ音乐</td><td style="text-align:center;"><span class="col-quality">FLAC</span></td><td style="text-align:right;color:#f5a623;">⏳ 追光中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ====== 光集 ====== -->
+            <div class="page" id="page-playlists">
+                <div class="content-header">
+                    <h2>⭐ 光集 <span class="sub">你的音乐收藏</span></h2>
+                    <span style="color:#9a948d;font-size:13px;cursor:default;">＋ 新建歌单</span>
+                </div>
+                <div class="playlist-grid">
+                    <div class="playlist-card"><div class="cover">❤️</div><div class="pname">我喜欢</div><div class="pcount">128 首</div></div>
+                    <div class="playlist-card"><div class="cover">🌙</div><div class="pname">深夜歌单</div><div class="pcount">45 首</div></div>
+                    <div class="playlist-card"><div class="cover">🎸</div><div class="pname">摇滚精选</div><div class="pcount">32 首</div></div>
+                    <div class="playlist-card"><div class="cover">☕</div><div class="pname">咖啡时间</div><div class="pcount">18 首</div></div>
+                    <div class="playlist-card"><div class="cover">🎹</div><div class="pname">钢琴曲</div><div class="pcount">24 首</div></div>
+                    <div class="playlist-card"><div class="cover">🌅</div><div class="pname">日落时分</div><div class="pcount">9 首</div></div>
+                </div>
+            </div>
+
+            <!-- ====== 晨光 ====== -->
+            <div class="page" id="page-daily">
+                <div class="content-header">
+                    <h2>🌅 晨光 <span class="sub">2026年1月16日 · 为你拾取了 24 束光</span></h2>
+                    <span style="color:#f5a623;font-size:13px;cursor:default;">🔄 换一批</span>
+                </div>
+                <div class="daily-grid">
+                    <div class="daily-card"><div class="cover" style="background:#3a2a1a;"></div><div class="info"><div class="name">晴天</div><div class="artist">周杰伦</div><div class="reason">✨ 经典永恒</div></div><div class="play-btn">▶</div></div>
+                    <div class="daily-card"><div class="cover" style="background:#1a3a2a;"></div><div class="info"><div class="name">七里香</div><div class="artist">周杰伦</div><div class="reason">📈 播放量高</div></div><div class="play-btn">▶</div></div>
+                    <div class="daily-card"><div class="cover" style="background:#2a1a3a;"></div><div class="info"><div class="name">枫</div><div class="artist">周杰伦</div><div class="reason">🍂 冬日必备</div></div><div class="play-btn">▶</div></div>
+                    <div class="daily-card"><div class="cover" style="background:#3a2a2a;"></div><div class="info"><div class="name">夜曲</div><div class="artist">周杰伦</div><div class="reason">🌙 深夜私藏</div></div><div class="play-btn">▶</div></div>
+                    <div class="daily-card"><div class="cover" style="background:#1a2a3a;"></div><div class="info"><div class="name">Mojito</div><div class="artist">周杰伦</div><div class="reason">☀️ 夏日活力</div></div><div class="play-btn">▶</div></div>
+                    <div class="daily-card"><div class="cover" style="background:#2a3a1a;"></div><div class="info"><div class="name">以父之名</div><div class="artist">周杰伦</div><div class="reason">🎬 电影感</div></div><div class="play-btn">▶</div></div>
+                </div>
+                <div style="margin-top:14px; color:#7a7570; font-size:13px;">▶ 播放全部 · 共 24 首</div>
+            </div>
+
+            <!-- ====== 设置 ====== -->
+            <div class="page" id="page-settings">
+                <div class="content-header"><h2>⚙ 设置</h2></div>
+                <div class="settings-group">
+                    <div class="label">📂 本地音乐目录</div>
+                    <div class="row">
+                        <span class="path">/Users/username/Music</span>
+                        <span class="btn">浏览...</span>
+                        <span class="btn" style="color:#5a5550;">✕</span>
+                    </div>
+                    <div class="row" style="margin-top:8px;">
+                        <span class="path">/Users/username/Downloads/Music</span>
+                        <span class="btn">浏览...</span>
+                        <span class="btn" style="color:#5a5550;">✕</span>
+                    </div>
+                    <div style="margin-top:10px;"><span class="btn btn-primary">＋ 添加目录</span></div>
+                </div>
+                <div class="settings-group">
+                    <div class="label">🎵 音质优先级</div>
+                    <div class="radio-group">
+                        <label class="active"><span class="dot"></span> 无损优先 (FLAC/WAV)</label>
+                        <label><span class="dot"></span> 高品质优先 (320k)</label>
+                        <label><span class="dot"></span> 流畅优先 (128k)</label>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="label">⌨️ 全局快捷键</div>
+                    <div class="row">
+                        <span style="color:#f0ede8; font-family:'JetBrains Mono',monospace; font-size:14px;">Ctrl + Shift + Space</span>
+                        <span class="btn">更改</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="label">⚙️ 启动行为</div>
+                    <div class="checkbox-row">
+                        <label><span style="color:#f5a623;">☑</span> 开机自启动</label>
+                        <label><span style="color:#f5a623;">☑</span> 启动时最小化到托盘</label>
+                    </div>
+                </div>
+                <div class="settings-group" style="border-color:rgba(255,255,255,0.02);">
+                    <div style="color:#7a7570; font-size:13px;">关于 拾光 · Gleam  v1.0.0</div>
+                    <div style="display:flex; gap:16px; margin-top:6px; color:#5a5550; font-size:13px; cursor:default;">
+                        <span>📋 反馈</span>
+                        <span>📄 更新日志</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== AI 侧栏 ===== -->
+        <aside class="ai-panel">
+            <div class="panel-header"><h3><span>💡</span> 灵光</h3><span class="close-btn">✕</span></div>
+            <div class="ai-chat">
+                <div class="ai-bubble">👋 你好！我是灵光。<br>告诉我你想听什么，比如：<br>“来点雨天听的爵士”<br>“推荐几首适合跑步的歌”</div>
+                <div class="user-bubble">来点雨天听的爵士</div>
+                <div class="ai-bubble">
+                    🌧 雨天爵士，我找到了这几首：
+                    <div class="song-card"><div class="cover" style="background:#3a2a1a;"></div><div class="info"><div class="name">Misty Rain</div><div class="artist">Sarah Vaughan</div></div><div class="play-btn">▶</div></div>
+                    <div class="song-card"><div class="cover" style="background:#1a2a3a;"></div><div class="info"><div class="name">Blue in Green</div><div class="artist">Miles Davis</div></div><div class="play-btn">▶</div></div>
+                    <div style="font-size:13px; color:#9a948d; margin-top:4px;">✨ 还有更多，继续聊～</div>
+                </div>
+            </div>
+            <div class="preset-tags"><span>🎵 来点爵士</span><span>😌 治愈的歌</span><span>🚀 热歌榜</span><span>🎸 摇滚经典</span></div>
+            <div class="ai-input-wrap"><input placeholder="输入你想听的..."><button class="send">➤</button></div>
+        </aside>
+    </div>
+
+    <!-- ===== 播放栏 ===== -->
+    <footer class="player-bar">
+        <div class="cover-art"></div>
+        <div class="song-meta"><div class="title">晴天</div><div class="artist">周杰伦</div></div>
+        <div class="controls"><span class="ctrl-btn">⏮</span><span class="ctrl-btn play">▶</span><span class="ctrl-btn">⏭</span></div>
+        <div class="progress-area"><span class="time">1:23</span><div class="progress-track"><div class="fill" style="width:34%;"></div></div><span class="time">4:56</span></div>
+        <div class="right-actions"><span class="fav active">♥</span><span class="vol">🔊</span><span style="font-size:16px;cursor:default;">📋</span></div>
+    </footer>
+</div>
+
+<script>
+    // 2秒后隐藏Splash
+    setTimeout(() => {
+        document.getElementById('splash').classList.remove('show');
+    }, 2200);
+
+    // 页面切换
+    const navItems = document.querySelectorAll('.nav-item[data-page]');
+    const pages = {
+        library: document.getElementById('page-library'),
+        search: document.getElementById('page-search'),
+        playlists: document.getElementById('page-playlists'),
+        daily: document.getElementById('page-daily'),
+        settings: document.getElementById('page-settings')
+    };
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const pageId = item.dataset.page;
+            navItems.forEach(n => n.classList.remove('active'));
+            item.classList.add('active');
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.toggle('active', key === pageId);
+            });
+        });
+    });
+</script>
+</body>
+</html>

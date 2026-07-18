@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  产品：拾光 · Gleam — 温暖黑科技 + 诗意治愈的桌面音乐客户端
+  视觉核心理念：「微光」— 沉浸、高效、不打扰；深夜书房暖台灯气质
+  技术栈（已对齐落地选型）：
+    Electron v28+ / React 18.2+ / TypeScript 5+ / Vite 5+
+    Tailwind CSS 3.4+ + CSS Modules（自建微光组件，非第三方 UI 套件）
+    React Router DOM 6.20+ / Zustand 4.4+ / Axios 1.6+
+    better-sqlite3 / HTML5 Audio + Web Audio API
+    electron-log / electron-builder / electron-updater
+    IPC：contextBridge 暴露 electronAPI；解析与跨域请求走主进程
+  应用标识：appId=com.gleam.sonicapture，productName=拾光
+  目标平台：macOS (.dmg) + Windows (NSIS .exe)；本期不含 Linux
+  批次 gleam-desktop-v1：shell → playback → library-and-search → linguang-ai
+  导航：拾光柜 / 追光 / 光集 / 晨光 / 设置；右侧灵光；底栏播放+队列
+  详细选型见：.comet/batches/gleam-desktop-v1-tech-stack.md
+  语言：中文产物（zh-CN）
+  设计约束：金色仅作点缀；默认深夜暗色；动效克制（200–300ms ease-out）；毛玻璃 + 径向光晕
+
+rules:
+  proposal:
+    - 必须包含 Non-goals
+    - 必须包含「批次内功能台账」交叉引用，避免后期能力遗漏
+    - 技术表述须与 gleam-desktop-v1-tech-stack.md 对齐
+    - 使用中文撰写
+  design:
+    - 使用中文撰写
+    - 明确与批次其他 change 的接口边界
+    - 关键技术决策须引用已选栈（Electron/React/Vite/Zustand/SQLite 等），避免再写「倾向」
+  tasks:
+    - 使用中文撰写
+    - 任务粒度适合独立提交
+    - 脚手架与依赖版本对齐技术选型基线

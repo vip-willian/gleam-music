@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "batch_id": "gleam-desktop-v1",
+  "created_at": "2026-07-18T00:38:00+08:00",
+  "language": "zh-CN",
+  "original_goal_summary": "打造「拾光 · Gleam」桌面音乐客户端（Electron + Web，macOS/Windows），视觉以「微光」为准；分期交付：壳与设计系统 → 播放引擎 → 本地库与网络搜索 → 灵光 AI。",
+  "tech": {
+    "shell": "Electron v28+",
+    "ui": "React 18.2+ / TypeScript 5+ / Vite 5+",
+    "style": "Tailwind 3.4+ + CSS Modules (自建微光组件)",
+    "router": "React Router DOM 6.20+",
+    "state": "Zustand 4.4+",
+    "http": "Axios 1.6+ (main process)",
+    "db": "better-sqlite3",
+    "audio": "HTML5 Audio + Web Audio API",
+    "log": "electron-log",
+    "pack": "electron-builder + electron-updater",
+    "appId": "com.gleam.sonicapture",
+    "productName": "拾光",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "reference": ".comet/batches/gleam-desktop-v1-tech-stack.md"
+  },
+  "feature_ledger": [
+    {
+      "id": "visual-microlight",
+      "name": "微光视觉系统（色彩/字体/材质/动效）",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    },
+    {
+      "id": "layout-three-pane",
+      "name": "三栏布局 + 底栏播放器骨架 + 响应折叠",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    },
+    {
+      "id": "splash-boot",
+      "name": "启动页（Logo/副标题/自动淡入）",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    },
+    {
+      "id": "nav-routes-shell",
+      "name": "侧栏导航壳：拾光柜/追光/光集/晨光/设置",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope",
+      "note": "本期为路由与空态占位；真实数据在后续 change"
+    },
+    {
+      "id": "linguang-entry-placeholder",
+      "name": "灵光入口占位（右侧栏可隐藏）",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope",
+      "note": "不做真实 AI；完整能力见 gleam-linguang-ai"
+    },
+    {
+      "id": "tray-global-hotkey",
+      "name": "系统托盘/菜单栏迷你控制 + 全局快捷键骨架",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    },
+    {
+      "id": "search-ui-chrome",
+      "name": "搜索框与结果列表视觉骨架（可 mock）",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope",
+      "note": "真实搜索与音源在 gleam-library-and-search"
+    },
+    {
+      "id": "player-bar-visual",
+      "name": "播放栏与队列浮层（QueueDrawer）视觉骨架",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    },
+    {
+      "id": "playback-engine",
+      "name": "播放状态机/进度/音量/切歌/封面光晕",
+      "owner_change": "gleam-playback-engine",
+      "status": "deferred_phase_2"
+    },
+    {
+      "id": "lyrics-typewriter",
+      "name": "歌词打字机逐行亮起",
+      "owner_change": "gleam-playback-engine",
+      "status": "deferred_phase_2"
+    },
+    {
+      "id": "parse-shimmer",
+      "name": "解析中透光扫光动画",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3",
+      "note": "壳阶段可先提供通用扫光组件；业务接入在音源阶段"
+    },
+    {
+      "id": "local-library",
+      "name": "拾光柜：扫描/拖入/文件元数据列表",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3"
+    },
+    {
+      "id": "network-search",
+      "name": "追光：至少一个网络音源搜索 + 音质标签",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3"
+    },
+    {
+      "id": "favorites-recommend",
+      "name": "光集（收藏）与晨光（Daily）基础能力",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3"
+    },
+    {
+      "id": "linguang-ai-full",
+      "name": "灵光完整对话/预设提示/嵌入歌曲卡/自然语言搜歌",
+      "owner_change": "gleam-linguang-ai",
+      "status": "deferred_phase_4"
+    },
+    {
+      "id": "ai-accent-coral",
+      "name": "辅助光色（柔珊瑚）用于 AI/收藏/点赞状态",
+      "owner_change": "gleam-linguang-ai",
+      "status": "deferred_phase_4",
+      "note": "token 可在 shell 预定义；语义用法在 AI/互动阶段落地"
+    },
+    {
+      "id": "settings-page",
+      "name": "设置页 UI + 后续 SQLite settings 持久化",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope",
+      "note": "UI 在 shell；持久化在 library"
+    },
+    {
+      "id": "queue-drawer",
+      "name": "播放队列浮层",
+      "owner_change": "gleam-playback-engine",
+      "status": "deferred_phase_2"
+    },
+    {
+      "id": "resolver-adapters",
+      "name": "音源 Resolver 适配器架构（≥1 可用，多平台可扩展）",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3"
+    },
+    {
+      "id": "sqlite-schema",
+      "name": "SQLite 全表（songs/playlists/settings/cache…）",
+      "owner_change": "gleam-library-and-search",
+      "status": "deferred_phase_3"
+    },
+    {
+      "id": "electron-updater",
+      "name": "electron-updater 配置骨架（生产运营可后续强化）",
+      "owner_change": "gleam-desktop-shell",
+      "status": "in_scope"
+    }
+  ],
+  "ordered_changes": [
+    {
+      "name": "gleam-desktop-shell",
+      "order": 1,
+      "status": "selected",
+      "goals": "Electron+Vite+React 脚手架与微光壳：三栏/启动页/导航(含晨光/设置)/播放栏与队列视觉/灵光占位/托盘快捷键/electronAPI mock/builder",
+      "non_goals": "真实播放、音源解析、真实 AI、Linux",
+      "acceptance": [
+        "macOS/Windows 可启动并呈现微光气质主界面",
+        "三栏可折叠；AI 侧栏可完全隐藏",
+        "启动页 2 秒后淡入主界面",
+        "灵光仅为占位，不发起真实模型请求"
+      ]
+    },
+    {
+      "name": "gleam-playback-engine",
+      "order": 2,
+      "status": "open-complete",
+      "goals": "HTML5+WebAudio 播放、playerStore/队列、光晕、歌词、托盘实化",
+      "non_goals": "网络搜索、本地库扫描完善、AI",
+      "acceptance": [
+        "可播放本地测试音频",
+        "播放/暂停/切歌/进度/音量可用",
+        "当前封面可生成径向光晕"
+      ]
+    },
+    {
+      "name": "gleam-library-and-search",
+      "order": 3,
+      "status": "open-complete",
+      "goals": "better-sqlite3 + Resolver 适配器 + 拾光柜/追光/光集/晨光/设置持久化",
+      "non_goals": "多音源完整聚合、AI 搜歌编排",
+      "acceptance": [
+        "可导入本地音频到拾光柜",
+        "可搜索并播放至少一条网络结果",
+        "结果展示音质标签与空态文案"
+      ]
+    },
+    {
+      "name": "gleam-linguang-ai",
+      "order": 4,
+      "status": "open-complete",
+      "goals": "AIChatService 可切换模型 + 灵光对话/预设/歌曲卡/自然语言点歌",
+      "non_goals": "壳/播放/库的重构",
+      "acceptance": [
+        "自然语言请求可落到可播放结果",
+        "对话中可嵌入歌曲卡并一键播放",
+        "打字机回复与预设提示词可用"
+      ]
+    }
+  ],
+  "updated_at": "2026-07-18T08:46:00+08:00",
+  "tech_alignment_note": "已与用户提供的 Electron+Web 技术选型方案对齐",
+  "open_completed_at": "2026-07-18T00:53:05.925Z",
+  "selected_change": "gleam-desktop-shell"
+}
