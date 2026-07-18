@@ -15,7 +15,7 @@ export interface Playlist {
   id: string
   name: string
   trackCount: number
-  coverEmoji?: string
+  coverIcon?: 'heart' | 'moon' | 'music' | 'layers' | 'library' | 'globe'
 }
 
 export interface DailyItem {

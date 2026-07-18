@@ -1,4 +1,5 @@
 import { Logo } from '../brand/Logo'
+import { IconSpark } from '../ui/Icons'
 import { useUiStore } from '@/stores/uiStore'
 import { getElectronAPI } from '@/services/electronAPI'
 
@@ -8,8 +9,8 @@ export function TitleBar() {
   const api = getElectronAPI()
 
   return (
-    <header className="flex h-[64px] min-h-[64px] select-none items-center gap-4 border-b border-white/[0.04] bg-gleam-panel px-6 pl-5 [-webkit-app-region:drag]">
-      <div className="flex items-center gap-2 [-webkit-app-region:no-drag]" aria-label="窗口控制">
+    <header className="flex h-[60px] min-h-[60px] select-none items-center gap-3 border-b border-white/[0.04] bg-gleam-panel px-5 pl-4 [-webkit-app-region:drag]">
+      <div className="mr-1 flex items-center gap-2 [-webkit-app-region:no-drag]" aria-label="窗口控制">
         <button
           type="button"
           className="inline-block h-3 w-3 rounded-full bg-[#e55a4b]"
@@ -30,13 +31,13 @@ export function TitleBar() {
         />
       </div>
 
-      <div className="flex items-center gap-3.5 rounded-xl border border-white/[0.04] bg-white/[0.02] px-4 py-1.5 pl-2.5">
-        <Logo size={48} />
+      <div className="flex items-center gap-3 rounded-[10px] border border-white/[0.04] bg-white/[0.02] py-1 pl-2 pr-3.5">
+        <Logo size={42} />
         <div>
-          <div className="text-[22px] font-bold leading-tight tracking-wide text-gleam-text">
-            拾光 · <em className="not-italic text-gleam-gold">Gleam</em>
+          <div className="text-lg font-bold leading-tight tracking-wide text-gleam-text">
+            <strong>拾光</strong> · <em className="not-italic text-gleam-gold">Gleam</em>
           </div>
-          <small className="block text-[10px] font-normal tracking-[1.2px] text-gleam-dim">
+          <small className="block text-[9px] font-normal tracking-[1px] text-gleam-dim">
             拾起每一刻发光的旋律
           </small>
         </div>
@@ -46,11 +47,12 @@ export function TitleBar() {
 
       <button
         type="button"
-        className="flex items-center gap-1 rounded-full border border-white/[0.04] bg-white/[0.03] px-3.5 py-1 text-[13px] text-gleam-faint [-webkit-app-region:no-drag]"
+        className="flex items-center gap-1.5 rounded-full border border-white/[0.04] bg-white/[0.03] px-3.5 py-1 text-xs text-gleam-faint [-webkit-app-region:no-drag]"
         onClick={() => setAiPanelOpen(!aiPanelOpen)}
         aria-pressed={aiPanelOpen}
       >
-        <span className="text-gleam-gold">⚡</span> 灵光
+        <IconSpark size={14} className="text-gleam-gold" />
+        灵光
       </button>
     </header>
   )

@@ -9,7 +9,7 @@ export type AiMessage = {
   songs?: Song[]
 }
 
-export const AI_PRESET_TAGS = ['🎵 来点爵士', '😌 治愈的歌', '🚀 热歌榜', '🎸 摇滚经典'] as const
+export const AI_PRESET_TAGS = ['来点爵士', '治愈的歌', '热歌榜', '摇滚经典'] as const
 
 export const MOCK_AI_SONGS: Song[] = [
   {

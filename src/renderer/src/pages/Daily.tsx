@@ -1,3 +1,4 @@
+import { IconClock, IconPlay, IconRefresh } from '@/components/ui/Icons'
 import { usePlaylistStore } from '@/stores/playlistStore'
 
 export function DailyPage() {
@@ -7,14 +8,19 @@ export function DailyPage() {
   return (
     <div>
       <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold tracking-tight text-gleam-text">
-          🌅 晨光{' '}
+        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-gleam-text">
+          <IconClock size={22} className="text-gleam-gold" />
+          晨光{' '}
           <span className="text-[13px] font-normal text-gleam-muted">
             2026年1月16日 · 为你拾取了 24 束光
           </span>
         </h2>
-        <button type="button" className="text-[13px] text-gleam-gold" onClick={reshuffleDaily}>
-          🔄 换一批
+        <button
+          type="button"
+          className="inline-flex items-center gap-1 text-[13px] text-gleam-gold"
+          onClick={reshuffleDaily}
+        >
+          <IconRefresh size={16} /> 换一批
         </button>
       </div>
 
@@ -38,15 +44,17 @@ export function DailyPage() {
             </div>
             <button
               type="button"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gleam-gold/10 text-[13px] text-gleam-gold"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gleam-gold/10 text-gleam-gold"
               aria-label={`播放 ${item.title}`}
             >
-              ▶
+              <IconPlay size={14} />
             </button>
           </div>
         ))}
       </div>
-      <div className="mt-3.5 text-[13px] text-gleam-dim">▶ 播放全部 · 共 24 首</div>
+      <div className="mt-3.5 inline-flex items-center gap-1.5 text-[13px] text-gleam-dim">
+        <IconPlay size={16} /> 播放全部 · 共 24 首
+      </div>
     </div>
   )
 }

@@ -11,8 +11,8 @@ export function Splash() {
       className="absolute inset-0 z-[100] flex flex-col items-center justify-center bg-gleam-bg pointer-events-auto"
       data-testid="splash"
     >
-      <Logo size={96} className="anim-breathe" />
-      <h1 className="mt-5 text-[36px] font-bold tracking-wide text-gleam-text">
+      <Logo size={110} withWordmark className="anim-breathe" />
+      <h1 className="mt-5 text-[38px] font-bold tracking-wide text-gleam-text">
         拾光 · <span className="text-gleam-gold">Gleam</span>
       </h1>
       <p className="mt-2 text-[15px] tracking-[2px] text-gleam-dim">拾起每一刻发光的旋律</p>

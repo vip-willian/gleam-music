@@ -1,10 +1,19 @@
-import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { ROUTES, SIDEBAR_COLLAPSED_W, SIDEBAR_W } from '@shared/constants'
 import type { AppRoute } from '@shared/types'
 import { Logo } from '../brand/Logo'
+import {
+  IconChevronLeft,
+  IconChevronRight,
+  IconClock,
+  IconLibrary,
+  IconMusic,
+  IconSearch,
+  IconSettings,
+} from '../ui/Icons'
 import { useUiStore } from '@/stores/uiStore'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import type { ReactNode } from 'react'
 
 type NavItem = {
   route: AppRoute
@@ -13,82 +22,18 @@ type NavItem = {
   icon: ReactNode
 }
 
-const stroke = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.8,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-}
-
 const NAV_ITEMS: NavItem[] = [
-  {
-    route: 'library',
-    path: ROUTES.library,
-    label: '拾光柜',
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="9" y1="3" x2="9" y2="21" />
-        <line x1="15" y1="3" x2="15" y2="21" />
-        <line x1="3" y1="9" x2="21" y2="9" />
-        <line x1="3" y1="15" x2="21" y2="15" />
-      </svg>
-    ),
-  },
-  {
-    route: 'search',
-    path: ROUTES.search,
-    label: '追光',
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <circle cx="11" cy="11" r="8" />
-        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-      </svg>
-    ),
-  },
-  {
-    route: 'playlists',
-    path: ROUTES.playlists,
-    label: '光集',
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
-      </svg>
-    ),
-  },
-  {
-    route: 'daily',
-    path: ROUTES.daily,
-    label: '晨光',
-    icon: (
-      <svg viewBox="0 0 24 24" {...stroke}>
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
-  },
+  { route: 'library', path: ROUTES.library, label: '拾光柜', icon: <IconLibrary /> },
+  { route: 'search', path: ROUTES.search, label: '追光', icon: <IconSearch /> },
+  { route: 'playlists', path: ROUTES.playlists, label: '光集', icon: <IconMusic /> },
+  { route: 'daily', path: ROUTES.daily, label: '晨光', icon: <IconClock /> },
 ]
 
 const SETTINGS_ITEM: NavItem = {
   route: 'settings',
   path: ROUTES.settings,
   label: '设置',
-  icon: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 1v2" />
-      <path d="M12 21v2" />
-      <path d="M4.22 4.22l1.42 1.42" />
-      <path d="M18.36 18.36l1.42 1.42" />
-      <path d="M1 12h2" />
-      <path d="M21 12h2" />
-      <path d="M4.22 19.78l1.42-1.42" />
-      <path d="M18.36 5.64l1.42-1.42" />
-    </svg>
-  ),
+  icon: <IconSettings />,
 }
 
 function NavRow({ item, iconOnly }: { item: NavItem; iconOnly: boolean }) {
@@ -101,7 +46,7 @@ function NavRow({ item, iconOnly }: { item: NavItem; iconOnly: boolean }) {
       onClick={() => setActiveRoute(item.route)}
       className={({ isActive }) =>
         [
-          'mx-2.5 flex items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-[13.5px] transition-colors',
+          'mx-2 flex items-center gap-3 rounded-lg px-[18px] py-2.5 text-sm font-medium transition-colors',
           iconOnly ? 'justify-center px-3' : '',
           isActive
             ? 'bg-[rgba(245,166,35,0.12)] text-gleam-gold'
@@ -109,9 +54,7 @@ function NavRow({ item, iconOnly }: { item: NavItem; iconOnly: boolean }) {
         ].join(' ')
       }
     >
-      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center [&_svg]:h-full [&_svg]:w-full">
-        {item.icon}
-      </span>
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center">{item.icon}</span>
       {!iconOnly ? <span>{item.label}</span> : null}
     </NavLink>
   )
@@ -132,17 +75,17 @@ export function Sidebar() {
       style={{ width, minWidth: width }}
     >
       <div
-        className={`mb-3 flex items-center gap-3 border-b border-white/[0.04] pb-4 ${
+        className={`mb-2.5 flex items-center gap-3 border-b border-white/[0.04] pb-3.5 ${
           iconOnly ? 'justify-center px-2.5' : 'px-[18px]'
         }`}
       >
-        <Logo size={38} />
+        <Logo size={36} />
         {!iconOnly ? (
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[17px] font-bold text-gleam-text">
+            <div className="truncate text-base font-bold text-gleam-text">
               拾光 · <span className="text-gleam-gold">Gleam</span>
             </div>
-            <small className="block truncate text-[10px] tracking-[1px] text-gleam-dim">
+            <small className="mt-px block truncate text-[9px] tracking-[0.6px] text-gleam-dim">
               拾起每一刻发光的旋律
             </small>
           </div>
@@ -161,11 +104,12 @@ export function Sidebar() {
         <button
           type="button"
           onClick={toggleSidebar}
-          className={`w-full px-[18px] py-1.5 text-left text-xs text-gleam-faint hover:text-gleam-muted ${
-            iconOnly ? 'text-center' : ''
+          className={`flex w-full items-center gap-1.5 px-[18px] py-1.5 text-xs text-gleam-faint hover:text-gleam-muted ${
+            iconOnly ? 'justify-center' : ''
           }`}
         >
-          {iconOnly ? '▶' : '◀ 收起'}
+          {iconOnly ? <IconChevronRight size={12} /> : <IconChevronLeft size={12} />}
+          {!iconOnly ? '收起' : null}
         </button>
       </div>
     </nav>

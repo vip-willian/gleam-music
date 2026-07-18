@@ -1,4 +1,5 @@
 import type { Song } from '@shared/types'
+import { IconPlay } from './Icons'
 
 type SongCardProps = {
   song: Song
@@ -9,7 +10,7 @@ type SongCardProps = {
 export function SongCard({ song, onPlay, className = '' }: SongCardProps) {
   return (
     <div
-      className={`flex cursor-default items-center gap-2.5 rounded-gleam-sm border border-transparent bg-[#242424] px-2 py-1.5 transition-colors hover:border-gleam-gold/25 ${className}`}
+      className={`flex cursor-default items-center gap-2.5 rounded-gleam-sm border border-transparent bg-[#242424] px-2.5 py-1.5 pl-2 transition-colors hover:border-gleam-gold/25 ${className}`}
     >
       <div
         className="h-8 w-8 shrink-0 rounded bg-[#333]"
@@ -22,11 +23,11 @@ export function SongCard({ song, onPlay, className = '' }: SongCardProps) {
       </div>
       <button
         type="button"
-        className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-gleam-gold/10 text-[13px] text-gleam-gold"
+        className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-gleam-gold/10 text-gleam-gold"
         onClick={onPlay}
         aria-label={`播放 ${song.title}`}
       >
-        ▶
+        <IconPlay size={13} />
       </button>
     </div>
   )

@@ -2,6 +2,7 @@ import { useLibraryStore } from '@/stores/libraryStore'
 import { formatDuration } from '@/mocks/songs'
 import { Input } from '@/components/ui/Input'
 import { QualityBadge } from '@/components/ui/QualityBadge'
+import { IconLibrary, IconPlus, IconRefresh, IconSearch } from '@/components/ui/Icons'
 
 export function LibraryPage() {
   const query = useLibraryStore((s) => s.query)
@@ -20,19 +21,23 @@ export function LibraryPage() {
   return (
     <div>
       <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold tracking-tight text-gleam-text">
-          📂 拾光柜{' '}
-          <span className="text-[13px] font-normal text-gleam-muted">共 1,284 首 · 32.5 GB</span>
+        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-gleam-text">
+          <IconLibrary size={22} className="text-gleam-gold" />
+          拾光柜 <span className="text-[13px] font-normal text-gleam-muted">共 1,284 首 · 32.5 GB</span>
         </h2>
         <div className="flex gap-3 text-[13px] text-gleam-muted">
-          <span>＋添加目录</span>
-          <span>↻刷新</span>
+          <span className="inline-flex items-center gap-1">
+            <IconPlus size={16} /> 添加目录
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <IconRefresh size={16} /> 刷新
+          </span>
         </div>
       </div>
 
       <div className="mb-4 max-w-[420px]">
         <Input
-          icon={<span>🔍</span>}
+          icon={<IconSearch size={16} />}
           placeholder="搜索本地歌曲、歌手、专辑..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -47,8 +52,8 @@ export function LibraryPage() {
               <th className="px-1.5 pb-2.5 pt-1.5">歌名</th>
               <th className="px-1.5 pb-2.5 pt-1.5">歌手</th>
               <th className="px-1.5 pb-2.5 pt-1.5">专辑</th>
-              <th className="px-1.5 pb-2.5 pt-1.5 text-right">⏱</th>
-              <th className="px-1.5 pb-2.5 pt-1.5 text-center">📊</th>
+              <th className="px-1.5 pb-2.5 pt-1.5 text-right">时长</th>
+              <th className="px-1.5 pb-2.5 pt-1.5 text-center">音质</th>
             </tr>
           </thead>
           <tbody>

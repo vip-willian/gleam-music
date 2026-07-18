@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { MOCK_SONGS, formatDuration } from '@/mocks/songs'
 import { usePlayerStore } from '@/stores/playerStore'
+import { IconClose } from '@/components/ui/Icons'
 
 export function QueueDrawer() {
   const open = usePlayerStore((s) => s.queueOpen)
@@ -29,7 +30,7 @@ export function QueueDrawer() {
           onClick={() => setQueueOpen(false)}
           aria-label="关闭队列"
         >
-          ✕
+          <IconClose size={18} />
         </button>
       </div>
       <ul className="max-h-[360px] overflow-y-auto py-1">

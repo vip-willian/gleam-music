@@ -1,4 +1,5 @@
 import type { Quality } from '@shared/types'
+import { IconCheck } from './Icons'
 
 type QualityBadgeProps = {
   quality: Quality
@@ -14,8 +15,9 @@ const styles: Record<Quality, string> = {
 export function QualityBadge({ quality, className = '' }: QualityBadgeProps) {
   return (
     <span
-      className={`inline-block rounded-gleam-pill px-2 py-0.5 text-[11px] font-semibold ${styles[quality]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-gleam-pill px-2 py-0.5 text-[11px] font-semibold ${styles[quality]} ${className}`}
     >
+      {quality === 'FLAC' ? <IconCheck size={12} /> : null}
       {quality}
     </span>
   )

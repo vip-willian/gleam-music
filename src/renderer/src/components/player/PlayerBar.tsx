@@ -1,6 +1,15 @@
 import { useRef } from 'react'
 import { formatDuration } from '@/mocks/songs'
 import { usePlayerStore } from '@/stores/playerStore'
+import {
+  IconHeart,
+  IconPause,
+  IconPlay,
+  IconQueue,
+  IconSkipBack,
+  IconSkipForward,
+  IconVolume,
+} from '@/components/ui/Icons'
 import styles from './PlayerBar.module.css'
 
 export function PlayerBar() {
@@ -25,8 +34,8 @@ export function PlayerBar() {
   }
 
   return (
-    <footer className="relative flex h-[68px] min-h-[68px] items-center gap-4 border-t border-white/[0.04] bg-gleam-panel px-5">
-      <div className="relative h-11 w-11 shrink-0 rounded-md bg-[#2a2a2a] shadow-[0_0_16px_rgba(245,166,35,0.35)] ring-1 ring-gleam-gold/30" />
+    <footer className="relative flex h-[68px] min-h-[68px] items-center gap-3 border-t border-white/[0.04] bg-gleam-panel py-0 pl-2.5 pr-3.5">
+      <div className="relative h-11 w-11 shrink-0 rounded bg-[#2a2a2a] shadow-[0_0_12px_rgba(245,166,35,0.06)] ring-1 ring-gleam-gold/10" />
       <div className="min-w-[110px] shrink-0">
         <div className="text-sm font-semibold text-gleam-text">{current?.title ?? '—'}</div>
         <div className="text-xs text-gleam-muted">{current?.artist ?? ''}</div>
@@ -34,22 +43,22 @@ export function PlayerBar() {
 
       <div className="flex shrink-0 items-center gap-3.5">
         <button type="button" className="text-gleam-muted hover:text-gleam-text" aria-label="上一首">
-          ⏮
+          <IconSkipBack size={20} />
         </button>
         <button
           type="button"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-gleam-gold text-gleam-bg"
+          className="text-gleam-gold"
           onClick={togglePlayingVisual}
           aria-label={playingVisual ? '暂停' : '播放'}
         >
-          {playingVisual ? '⏸' : '▶'}
+          {playingVisual ? <IconPause size={28} /> : <IconPlay size={28} />}
         </button>
         <button type="button" className="text-gleam-muted hover:text-gleam-text" aria-label="下一首">
-          ⏭
+          <IconSkipForward size={20} />
         </button>
       </div>
 
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="flex min-w-[120px] flex-1 items-center gap-2.5">
         <span className="w-10 shrink-0 text-right font-mono text-xs text-gleam-dim">
           {formatDuration(elapsed)}
         </span>
@@ -75,19 +84,20 @@ export function PlayerBar() {
         </span>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 text-gleam-muted">
+      <div className="flex shrink-0 items-center gap-2.5 text-gleam-dim">
         <button type="button" className="text-gleam-gold" aria-label="喜欢">
-          ♥
+          <IconHeart size={18} className="fill-gleam-gold" />
         </button>
-        <span aria-hidden>🔊</span>
+        <button type="button" aria-label="音量">
+          <IconVolume size={18} />
+        </button>
         <button
           type="button"
-          className="text-base hover:text-gleam-text"
           onClick={() => setQueueOpen(!queueOpen)}
           aria-label="播放队列"
           aria-pressed={queueOpen}
         >
-          📋
+          <IconQueue size={18} />
         </button>
       </div>
     </footer>
