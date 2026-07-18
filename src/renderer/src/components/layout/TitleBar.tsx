@@ -1,16 +1,16 @@
-import { Logo } from '../brand/Logo'
 import { IconSpark } from '../ui/Icons'
 import { useUiStore } from '@/stores/uiStore'
 import { getElectronAPI } from '@/services/electronAPI'
 
+/** 标题栏：仅窗控 + 拖拽 + 灵光。勿把设计稿 brand chip（Logo/品名/副标）加回来——品牌在侧栏/Splash。 */
 export function TitleBar() {
   const setAiPanelOpen = useUiStore((s) => s.setAiPanelOpen)
   const aiPanelOpen = useUiStore((s) => s.aiPanelOpen)
   const api = getElectronAPI()
 
   return (
-    <header className="flex h-[60px] min-h-[60px] select-none items-center gap-3 border-b border-white/[0.04] bg-gleam-panel px-5 pl-4 [-webkit-app-region:drag]">
-      <div className="mr-1 flex items-center gap-2 [-webkit-app-region:no-drag]" aria-label="窗口控制">
+    <header className="flex h-10 min-h-10 select-none items-center gap-3 border-b border-white/[0.04] bg-gleam-panel px-4 pl-3.5 [-webkit-app-region:drag]">
+      <div className="flex items-center gap-2 [-webkit-app-region:no-drag]" aria-label="窗口控制">
         <button
           type="button"
           className="inline-block h-3 w-3 rounded-full bg-[#e55a4b]"
@@ -29,18 +29,6 @@ export function TitleBar() {
           aria-label="最大化"
           onClick={() => void api?.maximizeWindow()}
         />
-      </div>
-
-      <div className="flex items-center gap-3 rounded-[10px] border border-white/[0.04] bg-white/[0.02] py-1 pl-2 pr-3.5">
-        <Logo size={42} />
-        <div>
-          <div className="text-lg font-bold leading-tight tracking-wide text-gleam-text">
-            <strong>拾光</strong> · <em className="not-italic text-gleam-gold">Gleam</em>
-          </div>
-          <small className="block text-[9px] font-normal tracking-[1px] text-gleam-dim">
-            拾起每一刻发光的旋律
-          </small>
-        </div>
       </div>
 
       <div className="flex-1" />
