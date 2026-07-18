@@ -813,7 +813,7 @@ EOF
 - Consumes: `useUiStore`、`Logo`、`ROUTES`、React Router
 - Produces: 可导航的三栏壳；中间 `<Outlet />`；灵光槽位（Task 7 填内容）
 
-- [ ] **Step 1: TitleBar（64px，含 48px Logo chip、窗控与灵光 badge）**
+- [x] **Step 1: TitleBar（64px，含 48px Logo chip、窗控与灵光 badge）**
 
 对照 HTML `.title-bar`：
 
@@ -848,7 +848,7 @@ export function TitleBar() {
 }
 ```
 
-- [ ] **Step 2: Sidebar 导航（产品名对齐）**
+- [x] **Step 2: Sidebar 导航（产品名对齐）**
 
 | 路由 | 侧栏文案 | path |
 |------|----------|------|
@@ -861,7 +861,7 @@ export function TitleBar() {
 宽度：展开 `220px`；`sidebarCollapsed || narrowMode` 时 `60px` 仅图标。`backdrop-blur-[16px]` + `bg-[rgba(26,26,26,0.85)]`。active：`bg-[rgba(245,166,35,0.12)] text-gleam-gold`。  
 导航图标必须用 HTML 中的 **SVG stroke**（拾光柜网格 / 追光搜索 / 光集音符 / 晨光时钟 / 设置齿轮），禁止用圆点或 emoji 代替。
 
-- [ ] **Step 3: AppShell 布局**
+- [x] **Step 3: AppShell 布局**
 
 ```tsx
 export function AppShell() {

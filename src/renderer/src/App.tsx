@@ -1,10 +1,24 @@
-import { Splash } from './components/layout/Splash'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AppShell } from './components/layout/AppShell'
+import { LibraryPage } from './pages/Library'
+import { SearchPage } from './pages/Search'
+import { PlaylistsPage } from './pages/Playlists'
+import { DailyPage } from './pages/Daily'
+import { SettingsPage } from './pages/Settings'
 
 export default function App() {
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-gleam-bg text-gleam-text">
-      <Splash />
-      <div className="flex h-full items-center justify-center text-gleam-muted">拾光 · Gleam Shell</div>
-    </div>
+    <HashRouter>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<LibraryPage />} />
+          <Route path="search" element={<SearchPage />} />
+          <Route path="playlists" element={<PlaylistsPage />} />
+          <Route path="daily" element={<DailyPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }
