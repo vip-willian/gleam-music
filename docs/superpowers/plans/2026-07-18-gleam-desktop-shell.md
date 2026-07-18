@@ -143,7 +143,7 @@ base-ref: 13f74d28d900749ebfda5184408e2a1db2660c62
   - `ElectronAPI` 类型（见下方完整签名）
   - npm scripts: `dev`、`dev:electron`、`dev:all`、`build`、`test`
 
-- [ ] **Step 1: 确认工作目录为空仓库起点并初始化 pnpm 工程**
+- [x] **Step 1: 确认工作目录为空仓库起点并初始化 pnpm 工程**
 
 在仓库根目录执行（若尚无 `package.json`）：
 
@@ -194,7 +194,7 @@ pnpm add -D electron-vite@^2.0.0 vite@^5.0.0 typescript@^5.0.0 tailwindcss@^3.4.
 
 Expected: `pnpm install` 成功，无 peer 致命错误。
 
-- [ ] **Step 2: 写入共享常量与 ElectronAPI 类型**
+- [x] **Step 2: 写入共享常量与 ElectronAPI 类型**
 
 `src/shared/constants.ts`:
 
@@ -263,7 +263,7 @@ export interface ElectronAPI {
 }
 ```
 
-- [ ] **Step 3: 配置 electron-vite 与安全主进程最小窗口**
+- [x] **Step 3: 配置 electron-vite 与安全主进程最小窗口**
 
 `electron.vite.config.ts`:
 
@@ -348,7 +348,7 @@ app.on('window-all-closed', () => {
 
 （补充 `import { join } from 'path'`。）
 
-- [ ] **Step 4: 写入 preload stub（全量签名，返回 mock）**
+- [x] **Step 4: 写入 preload stub（全量签名，返回 mock）**
 
 `src/preload/index.ts`:
 
@@ -407,7 +407,7 @@ export function registerIpcHandlers(): void {
 
 在 `src/main/index.ts` 的 `app.whenReady` 内调用 `registerIpcHandlers()`。
 
-- [ ] **Step 5: 配置 Tailwind / PostCSS / vitest / ESLint 骨架**
+- [x] **Step 5: 配置 Tailwind / PostCSS / vitest / ESLint 骨架**
 
 `tailwind.config.js`:
 
@@ -461,7 +461,7 @@ export default defineConfig({
 })
 ```
 
-- [ ] **Step 6: 写入最小 renderer 并验证冷启动**
+- [x] **Step 6: 写入最小 renderer 并验证冷启动**
 
 `src/renderer/src/App.tsx` 临时：
 
@@ -484,7 +484,7 @@ pnpm dev
 
 Expected: Electron 窗口打开，背景 `#111111`，可见「拾光 · Gleam Shell」。控制台无 `nodeIntegration` 相关警告。
 
-- [ ] **Step 7: Commit（仅在 git 已 init 时）**
+- [x] **Step 7: Commit（仅在 git 已 init 时）**
 
 ```bash
 # 若尚未 git init，先：git init
@@ -522,7 +522,7 @@ EOF
   - `<QualityBadge quality="FLAC" | "320k" | "128k" />`
   - `<SongCard song={Song} />`
 
-- [ ] **Step 1: 落地 tokens.css（对照 HTML 色值）**
+- [x] **Step 1: 落地 tokens.css（对照 HTML 色值）**
 
 `src/renderer/src/styles/tokens.css`:
 
@@ -551,7 +551,7 @@ EOF
 }
 ```
 
-- [ ] **Step 2: 写入 animations.css（呼吸/脉冲/扫光）**
+- [x] **Step 2: 写入 animations.css（呼吸/脉冲/扫光）**
 
 ```css
 @keyframes gleam-breathe {
@@ -571,7 +571,7 @@ EOF
 .anim-splash-exit { animation: gleam-fade-out 0.45s ease forwards; }
 ```
 
-- [ ] **Step 3: Logo SVG 组件（从 HTML 迁移 path，三尺寸）**
+- [x] **Step 3: Logo SVG 组件（从 HTML 迁移 path，三尺寸）**
 
 从 `docs/design-refs/gleam-hi-fi-shell.html` 复制 Logo `<svg>` 路径到 `Logo.tsx`。接口：
 
@@ -588,7 +588,7 @@ export function Logo({ size = 48, className }: LogoProps) {
 
 实现时必须保留 HTML 中的 `linearGradient` 三色停点与音符几何；禁止用 emoji 代替 Logo。
 
-- [ ] **Step 4: QualityBadge / Button / Input / EmptyState / SongCard**
+- [x] **Step 4: QualityBadge / Button / Input / EmptyState / SongCard**
 
 `QualityBadge.tsx` 色映射（对齐 HTML）：
 
@@ -602,7 +602,7 @@ const styles: Record<Quality, string> = {
 
 `SongCard.tsx`：封面占位 32×32 + 歌名/歌手（供灵光气泡复用）。
 
-- [ ] **Step 5: 在 main.tsx 引入样式并人工对照色板**
+- [x] **Step 5: 在 main.tsx 引入样式并人工对照色板**
 
 ```tsx
 import './styles/globals.css'
@@ -613,7 +613,7 @@ import './styles/globals.css'
 Run: `pnpm dev`  
 Expected: 临时页仍可渲染；DevTools 中 `:root` 可见 `--gleam-gold-deep: #D48A1A`。
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/renderer/src/styles src/renderer/src/components
@@ -641,7 +641,7 @@ EOF
   - `useUiStore`: `{ splashDone, sidebarCollapsed, aiPanelOpen, activeRoute, narrowMode, setSplashDone, toggleSidebar, setAiPanelOpen, setActiveRoute, setNarrowMode }`
   - `Splash` 在 `splashDone===false` 时覆盖全窗
 
-- [ ] **Step 1: 写失败的 uiStore 测试**
+- [x] **Step 1: 写失败的 uiStore 测试**
 
 `src/renderer/src/stores/__tests__/uiStore.test.ts`:
 
@@ -677,7 +677,7 @@ describe('uiStore', () => {
 })
 ```
 
-- [ ] **Step 2: Run test 确认失败**
+- [x] **Step 2: Run test 确认失败**
 
 ```bash
 pnpm test -- src/renderer/src/stores/__tests__/uiStore.test.ts
@@ -685,7 +685,7 @@ pnpm test -- src/renderer/src/stores/__tests__/uiStore.test.ts
 
 Expected: FAIL（`useUiStore` 未定义或导出缺失）。
 
-- [ ] **Step 3: 实现 uiStore**
+- [x] **Step 3: 实现 uiStore**
 
 ```ts
 import { create } from 'zustand'
@@ -718,7 +718,7 @@ export const useUiStore = create<UiState>((set) => ({
 }))
 ```
 
-- [ ] **Step 4: Run test 确认通过**
+- [x] **Step 4: Run test 确认通过**
 
 ```bash
 pnpm test -- src/renderer/src/stores/__tests__/uiStore.test.ts
@@ -726,7 +726,7 @@ pnpm test -- src/renderer/src/stores/__tests__/uiStore.test.ts
 
 Expected: PASS（3 tests）。
 
-- [ ] **Step 5: 实现 Splash（对照 HTML `.splash-overlay`）**
+- [x] **Step 5: 实现 Splash（对照 HTML `.splash-overlay`）**
 
 ```tsx
 // Splash.tsx
@@ -765,7 +765,7 @@ export function Splash() {
 }
 ```
 
-- [ ] **Step 6: useMediaQuery（≤1100 / ≤860）**
+- [x] **Step 6: useMediaQuery（≤1100 / ≤860）**
 
 ```ts
 import { useEffect, useState } from 'react'
@@ -787,7 +787,7 @@ export function useMediaQuery(query: string): boolean {
 
 在 `AppShell`（Task 4）中：`≤860` → `setAiPanelOpen(false)` + `sidebarCollapsed=true`；`≤1100` → 侧栏略缩（可用 CSS）。
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/renderer/src/stores src/renderer/src/hooks src/renderer/src/components/layout/Splash.tsx

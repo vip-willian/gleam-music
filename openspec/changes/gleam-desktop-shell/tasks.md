@@ -1,22 +1,22 @@
 ## 1. 工程脚手架（对齐选型）
 
-- [ ] 1.1 用 electron-vite + pnpm 初始化 Electron v28+ / React 18 / TypeScript 5 / Vite 5
-- [ ] 1.2 配置 Tailwind 3.4+、CSS Modules、ESLint、vitest 脚本骨架
-- [ ] 1.3 配置 `dev` / `dev:electron` / `dev:all` / `build` 脚本
-- [ ] 1.4 配置 electron-builder（`appId=com.gleam.sonicapture`，macOS dmg + Windows nsis）与 electron-updater 占位
-- [ ] 1.5 接入 electron-log；`nodeIntegration: false` + preload `electronAPI` mock；预留 main 下 ipc/database/resolver 目录
+- [x] 1.1 用 electron-vite + pnpm 初始化 Electron v28+ / React 18 / TypeScript 5 / Vite 5
+- [x] 1.2 配置 Tailwind 3.4+、CSS Modules、ESLint、vitest 脚本骨架
+- [x] 1.3 配置 `dev` / `dev:electron` / `dev:all` / `build` 脚本
+- [x] 1.4 配置 electron-builder（`appId=com.gleam.sonicapture`，macOS dmg + Windows nsis）与 electron-updater 占位
+- [x] 1.5 接入 electron-log；`nodeIntegration: false` + preload `electronAPI` mock；预留 main 下 ipc/database/resolver 目录
 
 ## 2. 微光设计系统（对照 HTML）
 
-- [ ] 2.1 落地色彩/字体/圆角 token（含 `#D48A1A` 渐变终点、珊瑚 token）
-- [ ] 2.2 迁移 Logo SVG 与毛玻璃/光晕/扫光/呼吸光/脉冲 Splash 动效
-- [ ] 2.3 自建 Button、Input、EmptyState、音质胶囊、SongCard 等基础组件
+- [x] 2.1 落地色彩/字体/圆角 token（含 `#D48A1A` 渐变终点、珊瑚 token）
+- [x] 2.2 迁移 Logo SVG 与毛玻璃/光晕/扫光/呼吸光/脉冲 Splash 动效
+- [x] 2.3 自建 Button、Input、EmptyState、音质胶囊、SongCard 等基础组件
 
 ## 3. 主界面（对齐 `docs/design-refs/gleam-hi-fi-shell.html`）
 
 - [ ] 3.1 TitleBar（64px，Logo 48px chip）+ 三栏（SVG 导航图标）+ PlayerBar（68px）+ QueueDrawer 视觉
-- [ ] 3.2 uiStore：侧栏折叠、灵光显隐、splash、窄屏
-- [ ] 3.3 Splash ≈2.2s（Logo 96px）自动淡入
+- [x] 3.2 uiStore：侧栏折叠、灵光显隐、splash、窄屏
+- [x] 3.3 Splash ≈2.2s（Logo 96px）自动淡入
 - [ ] 3.4 五页高保真 mock：Library / Search / Playlists / Daily / Settings
 - [ ] 3.5 灵光 AIPanel 静态高保真（无真实 AI 请求）
 - [ ] 3.6 对照最新 `gleam-hi-fi-shell.html` 走查清单勾选
