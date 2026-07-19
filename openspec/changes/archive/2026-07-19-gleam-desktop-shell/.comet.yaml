@@ -16,13 +16,13 @@ plan: docs/superpowers/plans/2026-07-18-gleam-desktop-shell.md
 verify_result: pass
 verify_failures: 0
 verification_report: docs/superpowers/reports/2026-07-19-gleam-desktop-shell-verify.md
-branch_status: pending
+branch_status: handled
 created_at: 2026-07-18
 verified_at: 2026-07-19
 archive_confirmation: confirmed
 archived: true
 direct_override: null
-handoff_context: openspec/changes/gleam-desktop-shell/.comet/handoff/design-context.json
+handoff_context: openspec/changes/archive/2026-07-19-gleam-desktop-shell/.comet/handoff/design-context.json
 handoff_hash: d883c09b3e895901a1def585eafae622436729d2eda6af498d693aee88e72c6d
 classic_profile: full
 classic_migration: 1
