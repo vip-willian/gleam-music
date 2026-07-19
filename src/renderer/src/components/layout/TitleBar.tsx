@@ -9,7 +9,7 @@ export function TitleBar() {
   const api = getElectronAPI()
 
   return (
-    <header className="flex h-10 min-h-10 select-none items-center gap-3 border-b border-white/[0.04] bg-gleam-panel px-4 pl-3.5 [-webkit-app-region:drag]">
+    <header className="flex h-12 min-h-12 select-none items-center gap-3 border-b border-white/[0.04] bg-gleam-panel px-5 pl-4 [-webkit-app-region:drag]">
       <div className="flex items-center gap-2 [-webkit-app-region:no-drag]" aria-label="窗口控制">
         <button
           type="button"

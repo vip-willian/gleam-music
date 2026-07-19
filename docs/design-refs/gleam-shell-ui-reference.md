@@ -1,6 +1,6 @@
 # 拾光 · Gleam Shell — UI 视觉源（高保真 HTML）
 
-权威源文件：`docs/design-refs/gleam-hi-fi-shell.html`（**2026-07-18 修订**：全量 SVG stroke 图标，去除 emoji/文字符号图标）。
+权威源文件：`docs/design-refs/gleam-hi-fi-shell.html`（**2026-07-19**：标题栏无品牌 chip，高度 48px；全量 SVG stroke 图标）。
 
 本 change（`gleam-desktop-shell`）的 React 实现 **必须以该 HTML 的结构、尺寸、色值与页面布局为视觉准绳**；数据可用 mock，灵光面板在本 change 仅静态高保真（不接真实模型）。
 
@@ -11,48 +11,25 @@
 | 窗口内容区 | 1300×820（圆角 20px 用于预览；Electron 实窗可无外圆角） |
 | 阴影 | `0 24px 80px rgba(0,0,0,0.9)` + `0 0 0 1px rgba(255,255,255,0.04)` |
 | 底色 | `#111111`；外页预览底 `#0b0b0b` |
-| 标题栏高 | **40px**（产品实现）；HTML 稿 60px 含 brand chip 仅作预览示意 |
+| 标题栏高 | **48px**，`#1a1a1a`；**无** Logo / 品名 / 副标 |
 | 播放栏高 | 68px，`#1a1a1a` |
 | 侧栏宽 | 220px（窄屏约 60px 图标模式） |
 | 灵光侧栏 | 280px（窄屏可隐藏） |
 
-> **产品约定（强制）：** HTML 标题栏里的品牌 chip（Logo +「拾光 · Gleam」+ 副标）是设计稿示意，**不得**进入 `TitleBar` 实现，也**不要**在后续改动中再加回去。品牌展示放在侧栏 `logo-area` / Splash。标题栏只保留：窗控 + 拖拽区 +「灵光」入口。
+> **产品约定（强制）：** 标题栏只保留窗控 + 拖拽留白 +「灵光」入口。品牌展示仅在侧栏 `logo-area` / Splash。**不要**再把 brand chip 加回 `TitleBar`。
 
 ## 品牌 / Logo
 
 - SVG Logo：音符 + 金色渐变环 + 呼吸光点（Splash 稿含「拾光 / GLEAM」字标）
-- 尺寸：Splash **110px**、**侧栏 36px**（标题栏无 Logo）
+- 尺寸：Splash **110px**、侧栏 **36px**
 - 渐变：`#F7C948 → #F5A623 → #D48A1A`
 - 文案：`拾光 · Gleam` / 副标 `拾起每一刻发光的旋律`（侧栏 / Splash）
-- 标题栏右侧：灯泡 SVG +「灵光」badge（**非 emoji**）
+- 标题栏右侧：灯泡 SVG +「灵光」badge
 
 ## 图标规范
 
 - **禁止**用 emoji / 文字符号充当图标
 - 统一 **SVG stroke**（`stroke-width≈2`，`round` 端点）
-- 侧栏、页头、操作、播放栏、灵光、设置组标签均用 stroke 图标
-
-## 字体
-
-- UI：Inter + 苹方 / 微软雅黑
-- 等宽：JetBrains Mono（时长、快捷键）
-
-## 页面（均需按 HTML 做高保真 mock）
-
-1. **拾光柜**：页头 SVG + 添加/刷新 SVG 操作、搜索、表格、FLAC 带勾选 SVG
-2. **追光**：页头搜索 SVG、热门标签、来源列、追光中 / 播放 SVG
-3. **光集**：封面为 SVG（心形/月牙等），非 emoji
-4. **晨光**：换一批 / 播放钮均为 SVG
-5. **设置**：分组标签与按钮均为 SVG
-
-## 灵光面板（本 change：静态高保真）
-
-- 头：灯泡 SVG + 关闭 SVG
-- 歌曲卡播放钮 SVG；发送按钮带纸飞机 SVG
-
-## 播放栏
-
-- 封面发光边、歌名/歌手、上一曲/播放/下一曲 SVG、等宽时间、金色渐变进度+光晕滑块、喜欢/音量/队列 SVG
 
 ## Splash
 
@@ -61,15 +38,12 @@
 ## 响应式
 
 - ≤1100：侧栏/灵光略缩
-- ≤860：隐藏灵光；侧栏图标模式；标题栏 Logo 缩至约 34px、品牌字约 15px
+- ≤860：隐藏灵光；侧栏图标模式
 
-## 相对上一版 HTML 的变更
+## 相对上一版
 
-| 项 | 旧 | 新（现行准绳） |
-|----|----|----------------|
-| 标题栏高 | 60px（稿） | **产品 40px**；稿内 brand chip **不实现** |
-| 标题栏 Logo | 42px chip（稿） | **不实现**；品牌仅侧栏 / Splash |
-| Splash Logo | 96px | **110px** |
-| Splash 标题 | 36px | **38px** |
-| 全站图标 | 混用 emoji | **全 SVG stroke** |
-| 灵光入口 | ⚡ emoji | **灯泡 SVG** |
+| 项 | 旧 | 新 |
+|----|----|-----|
+| 标题栏高 | 60px + brand chip | **48px，无 brand chip** |
+| Splash Logo | 110px | 110px（不变） |
+| 图标 | SVG stroke | SVG stroke（不变） |

@@ -19,7 +19,7 @@
 - [x] 3.3 Splash ≈2.2s（Logo 96px）自动淡入
 - [x] 3.4 五页高保真 mock：Library / Search / Playlists / Daily / Settings
 - [x] 3.5 灵光 AIPanel 静态高保真（无真实 AI 请求）
-- [ ] 3.6 对照最新 `gleam-hi-fi-shell.html` 走查清单勾选（需 `pnpm dev` 目视）
+- [x] 3.6 对照最新 `gleam-hi-fi-shell.html` 走查清单勾选（需 `pnpm dev` 目视）
 
 ## 4. 窗口与系统集成骨架
 

@@ -38,3 +38,6 @@ openspec/changes/**/.comet/skill-snapshots/
 openspec/changes/**/.comet/handoff/task-*
 openspec/changes/**/.comet/handoff/*.diff.txt
 openspec/changes/**/.comet/handoff/*.diff.stat.txt
+
+# Transient UI draft drops in docs/
+docs/Gleam-UI*.html

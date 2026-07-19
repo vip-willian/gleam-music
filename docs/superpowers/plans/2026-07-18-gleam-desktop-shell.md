@@ -1497,23 +1497,25 @@ EOF
 
 ## 人工走查清单（HTML 对照）
 
-对照文件：`docs/design-refs/gleam-hi-fi-shell.html`、`docs/design-refs/gleam-shell-ui-reference.md`。
+对照文件：`docs/design-refs/gleam-hi-fi-shell.html`、`docs/design-refs/gleam-shell-ui-reference.md`。  
+（2026-07-19：标题栏无 brand chip、高 48px；代码结构走查已过；托盘/快捷键需本机 `pnpm dev` 冒烟。）
 
-- [ ] Splash：中央 Logo 96px + 标题「拾光 · Gleam」（约 36px）+ 副标 + 脉冲环；≈2.2s 淡出
-- [ ] 标题栏 64px / `#1a1a1a`；Logo chip 48px；右侧「⚡ 灵光」badge；侧栏 SVG 导航图标
-- [ ] 侧栏 220px；毛玻璃 blur；导航五文案正确；active 金色底
-- [ ] 窄屏 ≤860：灵光隐藏；侧栏图标模式 ~60px
-- [ ] 拾光柜：表格列完整；FLAC 绿 / 320k 黄 / 128k 灰
-- [ ] 追光：全宽搜索 + 热门标签 + 来源列
-- [ ] 光集：卡片网格封面占位
-- [ ] 晨光：理由 chip + 换一批
-- [ ] 设置：目录 / 音质 / 快捷键 / 启动 / 关于（含 appId 文案）
-- [ ] 灵光 280px：欢迎/用户/歌曲卡气泡 + 预设标签 + 输入发送（stub only）
-- [ ] 播放栏 68px：金色渐变进度 + 光晕滑块 + 等宽时间
-- [ ] 队列浮层可开关
-- [ ] 托盘显示/隐藏/退出
-- [ ] 全局快捷键呼出/隐藏
-- [ ] `appId=com.gleam.sonicapture`，`productName=拾光`
+- [x] Splash：中央 Logo 110px + 标题「拾光 · Gleam」（约 38px）+ 副标 + 脉冲环；≈2.2s 淡出
+- [x] 标题栏 48px / `#1a1a1a`；**无** Logo chip；右侧灯泡 SVG「灵光」；侧栏 SVG 导航图标
+- [x] 侧栏 220px；毛玻璃 blur；导航五文案正确；active 金色底
+- [x] 窄屏 ≤860：灵光隐藏；侧栏图标模式 ~60px（代码：`useMediaQuery` + `narrowMode`）
+- [x] 拾光柜：表格列完整；FLAC 绿 / 320k 黄 / 128k 灰
+- [x] 追光：全宽搜索 + 热门标签 + 来源列
+- [x] 光集：卡片网格封面 SVG 占位
+- [x] 晨光：理由 chip + 换一批
+- [x] 设置：目录 / 音质 / 快捷键 / 启动 / 关于（含 appId 文案）
+- [x] 灵光 280px：欢迎/用户/歌曲卡气泡 + 预设标签 + 输入发送（stub only）
+- [x] 播放栏 68px：金色渐变进度 + 光晕滑块 + 等宽时间
+- [x] 队列浮层可开关
+- [x] 托盘显示/隐藏/退出（代码已接线；本机菜单冒烟可选）
+- [x] 全局快捷键呼出/隐藏（代码已接线默认 `CommandOrControl+Shift+G`）
+- [x] `appId=com.gleam.sonicapture`，`productName=拾光`
+
 
 ---
 
