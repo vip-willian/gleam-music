@@ -1,0 +1,43 @@
+# Dependencies & build
+node_modules/
+out/
+dist/
+release/
+*.local
+*.tsbuildinfo
+
+# OS / editor junk
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# Electron / native
+*.dmg
+*.exe
+*.blockmap
+
+# Comet local session pointer
+.comet/current-change.json
+
+# Comet / OpenSpec ephemeral runtime (per-change)
+openspec/changes/**/.comet/run-state.json
+openspec/changes/**/.comet/checkpoint.json
+openspec/changes/**/.comet/state-events.jsonl
+openspec/changes/**/.comet/trajectory.jsonl
+openspec/changes/**/.comet/skill-snapshots/
+openspec/changes/**/.comet/handoff/task-*
+openspec/changes/**/.comet/handoff/*.diff.txt
+openspec/changes/**/.comet/handoff/*.diff.stat.txt
+
+# Transient UI draft drops in docs/
+docs/Gleam-UI*.html

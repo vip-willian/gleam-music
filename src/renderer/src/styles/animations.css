@@ -1,0 +1,44 @@
+@keyframes gleam-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes gleam-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gleam-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.anim-breathe {
+  animation: gleam-breathe 2.4s ease-in-out infinite;
+}
+
+.anim-pulse-ring {
+  animation: gleam-pulse-ring 2.2s ease-out infinite;
+}
+
+.anim-splash-exit {
+  animation: gleam-fade-out 0.45s ease forwards;
+}

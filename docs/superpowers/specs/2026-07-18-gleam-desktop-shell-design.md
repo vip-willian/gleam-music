@@ -2,6 +2,8 @@
 comet_change: gleam-desktop-shell
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-07-19-gleam-desktop-shell
+status: final
 ---
 
 # 拾光 · Gleam Desktop Shell — 技术设计
