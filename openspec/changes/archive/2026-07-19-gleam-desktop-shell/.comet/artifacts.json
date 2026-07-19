@@ -4,5 +4,6 @@
   "openspec_tasks": "openspec/changes/gleam-desktop-shell/tasks.md",
   "openspec_delta_spec": "openspec/changes/gleam-desktop-shell/specs/app-chrome-tray/spec.md",
   "handoff_context": "openspec/changes/gleam-desktop-shell/.comet/handoff/design-context.json",
-  "handoff_markdown": "openspec/changes/gleam-desktop-shell/.comet/handoff/design-context.md"
+  "handoff_markdown": "openspec/changes/gleam-desktop-shell/.comet/handoff/design-context.md",
+  "archive_directory": "openspec/changes/archive/2026-07-19-gleam-desktop-shell"
 }

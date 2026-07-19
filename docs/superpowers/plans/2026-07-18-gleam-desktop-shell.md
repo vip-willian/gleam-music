@@ -2,6 +2,7 @@
 change: gleam-desktop-shell
 design-doc: docs/superpowers/specs/2026-07-18-gleam-desktop-shell-design.md
 base-ref: 13f74d28d900749ebfda5184408e2a1db2660c62
+archived-with: 2026-07-19-gleam-desktop-shell
 ---
 
 # 拾光 · Gleam Desktop Shell Implementation Plan
